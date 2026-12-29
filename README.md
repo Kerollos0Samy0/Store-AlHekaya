@@ -20,3 +20,8 @@ npm install
 npm start
 ```
 By default the server listens on port `8080` (configurable via `PORT`). Optionally point `PRINTS_DIR` to the extracted multi-language print-ready PNG root directory (or place/symlink it at `./prints`).
+
+## Deployment (Vercel)
+- Static frontend assets are served from `public/` (including `public/data/workshops.json` as an automatic CDN fallback).
+- Serverless Express API routes (`/api/workshops`, `/api/orders`, `/api/health`) are exposed via [`api/index.js`](api/index.js) and [`vercel.json`](vercel.json).
+

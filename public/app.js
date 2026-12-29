@@ -943,11 +943,89 @@ function renderCart() {
   $('cartSubtotalVal').textContent = isAr ? `${subtotal} ${t.egp}` : t.quotePill;
 }
 
+const STATIC_ORDERS_KEY = 'alhekaya_static_orders_v1';
+
+function readLocalOrders() {
+  try {
+    return JSON.parse(localStorage.getItem(STATIC_ORDERS_KEY) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function createLocalFallbackOrder(payload) {
+  const lang = ['ar', 'en', 'it', 'fr', 'de'].includes(payload.language) ? payload.language : 'ar';
+  const isQuote = lang !== 'ar';
+  const wMap = new Map(state.workshops.map((w) => [w.index, w]));
+  let totalEgp = 0;
+  const cleanItems = (payload.items || []).map((it) => {
+    const w = wMap.get(Number(it.index));
+    const qty = Math.max(1, parseInt(it.qty, 10) || 1);
+    const edCode = it.edition === 'kids' ? 'kids' : 'youth';
+    const isPaper = w && w.pricing_mode === 'paper_tiers';
+    const szCode = isPaper ? (['A3', 'A4', 'A5'].includes(it.size) ? it.size : (w.default_size || 'A3')) : 'STD';
+    const pInfo = w ? getPriceInfo(w, lang, szCode) : { isQuote, price: 0 };
+    const unitPrice = isQuote ? 0 : pInfo.price;
+    const lineTotal = unitPrice * qty;
+    totalEgp += lineTotal;
+    const m = w ? (w.meta[lang] || w.meta.ar || w.meta.en) : { title: `#${it.index}` };
+    return {
+      index: Number(it.index),
+      title: m.title,
+      size: szCode,
+      edition: edCode,
+      variantLabel: formatVariantSummary(w, lang, szCode, edCode),
+      isQuote,
+      qty,
+      unitPrice,
+      lineTotal,
+    };
+  });
+  const depositEgp = isQuote ? 0 : Math.round(totalEgp * 50) / 100;
+  const remainingEgp = isQuote ? 0 : Math.round((totalEgp - depositEgp) * 100) / 100;
+  const order = {
+    orderId: 'AH-' + Math.random().toString(16).slice(2, 8).toUpperCase(),
+    createdAt: new Date().toISOString(),
+    customerName: payload.customerName || 'Guest',
+    phone: payload.phone || '',
+    governorate: payload.governorate || 'Cairo / Giza',
+    paymentMethod: payload.paymentMethod || 'Instapay',
+    language: lang,
+    isQuote,
+    notes: payload.notes || '',
+    items: cleanItems,
+    totalEgp,
+    depositPercent: 50,
+    depositEgp,
+    remainingEgp,
+    status: isQuote ? 'quote_requested' : 'confirmed',
+  };
+  const existing = readLocalOrders();
+  existing.unshift(order);
+  localStorage.setItem(STATIC_ORDERS_KEY, JSON.stringify(existing));
+  return order;
+}
+
 async function fetchOrders() {
   try {
-    const r = await fetch('/api/orders');
-    const data = await r.json();
-    const orders = data.orders || [];
+    let orders = [];
+    if (!state.staticFallback) {
+      try {
+        const r = await fetch('/api/orders');
+        if (r.ok) {
+          const data = await r.json();
+          orders = data.orders || [];
+        } else {
+          state.staticFallback = true;
+          orders = readLocalOrders();
+        }
+      } catch {
+        state.staticFallback = true;
+        orders = readLocalOrders();
+      }
+    } else {
+      orders = readLocalOrders();
+    }
     $('ordersCountBadge').textContent = orders.length;
     const list = $('ordersLedgerList');
     const t = I18N[state.lang];
@@ -984,9 +1062,23 @@ async function fetchOrders() {
   }
 }
 
+async function loadCatalogData() {
+  try {
+    const res = await fetch('/api/workshops');
+    if (res.ok) {
+      const data = await res.json();
+      if (data && Array.isArray(data.workshops)) return data;
+    }
+  } catch {
+    // Fall back to static JSON when running on pure CDN/static hosting
+  }
+  state.staticFallback = true;
+  const fallbackRes = await fetch('/data/workshops.json');
+  return fallbackRes.json();
+}
+
 async function init() {
-  const res = await fetch('/api/workshops');
-  const data = await res.json();
+  const data = await loadCatalogData();
   state.workshops = data.workshops || [];
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -1089,17 +1181,31 @@ async function init() {
       language: state.lang,
       items: state.cart,
     };
-    const resp = await fetch('/api/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const res = await resp.json();
-    if (!resp.ok) {
-      alert(res.error || 'Error submitting order');
-      return;
+    let o = null;
+    if (!state.staticFallback) {
+      try {
+        const resp = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (resp.ok) {
+          const res = await resp.json();
+          o = res.order;
+        } else if (resp.status >= 400 && resp.status < 500 && resp.status !== 404 && resp.status !== 405) {
+          const res = await resp.json().catch(() => ({}));
+          alert(res.error || 'Error submitting order');
+          return;
+        } else {
+          state.staticFallback = true;
+        }
+      } catch {
+        state.staticFallback = true;
+      }
     }
-    const o = res.order;
+    if (!o) {
+      o = createLocalFallbackOrder(payload);
+    }
     const totalStr = o.isQuote ? t.quotePill : `${o.totalEgp} EGP`;
     const depAmt = o.depositEgp != null ? o.depositEgp : (Math.round((o.totalEgp || 0) * 50) / 100);
     const remAmt = o.remainingEgp != null ? o.remainingEgp : (Math.round(((o.totalEgp || 0) - depAmt) * 100) / 100);

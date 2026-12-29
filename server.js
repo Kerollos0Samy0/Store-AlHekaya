@@ -6,15 +6,29 @@ const crypto = require('crypto');
 const app = express();
 const PORT = process.env.PORT || 8080;
 const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
+const IS_VERCEL = Boolean(process.env.VERCEL);
 
 const DATA_DIR = path.join(__dirname, 'data');
-const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
-const WORKSHOPS_FILE = path.join(DATA_DIR, 'workshops.json');
+const ORDERS_FILE = IS_VERCEL
+  ? path.join('/tmp', 'alhekaya_orders.json')
+  : path.join(DATA_DIR, 'orders.json');
+const WORKSHOPS_FILE = [
+  path.join(DATA_DIR, 'workshops.json'),
+  path.join(__dirname, 'public', 'data', 'workshops.json'),
+].find((p) => fs.existsSync(p)) || path.join(DATA_DIR, 'workshops.json');
 const PRINTS_DIR = process.env.PRINTS_DIR || path.join(__dirname, 'prints');
 
-fs.mkdirSync(DATA_DIR, { recursive: true });
-if (!fs.existsSync(ORDERS_FILE)) {
-  fs.writeFileSync(ORDERS_FILE, JSON.stringify([], null, 2), 'utf-8');
+let memoryOrders = [];
+
+try {
+  fs.mkdirSync(path.dirname(ORDERS_FILE), { recursive: true });
+  if (!fs.existsSync(ORDERS_FILE)) {
+    fs.writeFileSync(ORDERS_FILE, JSON.stringify([], null, 2), 'utf-8');
+  } else {
+    memoryOrders = JSON.parse(fs.readFileSync(ORDERS_FILE, 'utf-8')) || [];
+  }
+} catch {
+  memoryOrders = [];
 }
 
 app.use(express.json({ limit: '1mb' }));
@@ -30,14 +44,27 @@ function loadWorkshops() {
 
 function readOrders() {
   try {
-    return JSON.parse(fs.readFileSync(ORDERS_FILE, 'utf-8'));
+    if (fs.existsSync(ORDERS_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(ORDERS_FILE, 'utf-8'));
+      if (Array.isArray(parsed)) {
+        memoryOrders = parsed;
+        return parsed;
+      }
+    }
   } catch {
-    return [];
+    // Fall back to in-memory orders store
   }
+  return memoryOrders;
 }
 
 function writeOrders(orders) {
-  fs.writeFileSync(ORDERS_FILE, JSON.stringify(orders, null, 2), 'utf-8');
+  memoryOrders = orders;
+  try {
+    fs.mkdirSync(path.dirname(ORDERS_FILE), { recursive: true });
+    fs.writeFileSync(ORDERS_FILE, JSON.stringify(orders, null, 2), 'utf-8');
+  } catch {
+    // Read-only fallback keeps memoryOrders intact for active warm lambda
+  }
 }
 
 const LANG_FOLDERS = {
@@ -214,6 +241,10 @@ app.delete('/api/orders/:orderId', (req, res) => {
   res.json({ ok: true });
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`AlHekaya Store listening on http://${HOST}:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, HOST, () => {
+    console.log(`AlHekaya Store listening on http://${HOST}:${PORT}`);
+  });
+}
+
+module.exports = app;

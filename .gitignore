@@ -1,0 +1,6 @@
+node_modules/
+prints
+prints/
+.DS_Store
+*.log
+.env

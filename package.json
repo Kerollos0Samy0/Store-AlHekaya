@@ -1,0 +1,13 @@
+{
+  "name": "alhekaya-workshops-store",
+  "version": "1.0.0",
+  "description": "AlHekaya & More — Multilingual Coptic Educational Workshops Store (5 Languages)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

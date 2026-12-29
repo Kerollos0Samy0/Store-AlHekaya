@@ -176,6 +176,9 @@ app.post('/api/orders', (req, res) => {
     return res.status(400).json({ error: 'No valid catalog items in order.' });
   }
 
+  const depositEgp = isTranslatedQuote ? 0 : Math.round(totalEgp * 50) / 100;
+  const remainingEgp = isTranslatedQuote ? 0 : Math.round((totalEgp - depositEgp) * 100) / 100;
+
   const order = {
     orderId: 'AH-' + crypto.randomBytes(3).toString('hex').toUpperCase(),
     createdAt: new Date().toISOString(),
@@ -188,6 +191,9 @@ app.post('/api/orders', (req, res) => {
     notes: String(notes || '').trim().slice(0, 400),
     items: cleanItems,
     totalEgp,
+    depositPercent: 50,
+    depositEgp,
+    remainingEgp,
     status: isTranslatedQuote ? 'quote_requested' : 'confirmed',
   };
 

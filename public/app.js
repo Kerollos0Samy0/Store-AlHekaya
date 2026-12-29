@@ -53,7 +53,7 @@ const I18N = {
     sortDesc: 'السعر: من الأعلى',
     footerBrand: 'الحكاية ومافيها — متجر الورش الكنسية',
     footerNote: 'الورش الورقية المصرية بمقاسات A3 (90 ج.م) و A4 (60 ج.م) و A5 (25 ج.م) • نسخ أطفال وشباب.',
-    payCod: 'الدفع عند الاستلام',
+    payCod: 'دفع 50% من المبلغ',
     tabOrig: 'التصميم الأصلي',
     tabPrints: 'نسخة الطباعة PNG',
     compHdr: 'مكونات الورشة:',
@@ -71,7 +71,7 @@ const I18N = {
     lblPhone: 'رقم الموبايل / واتساب',
     lblGov: 'المحافظة / المنطقة',
     lblPay: 'طريقة الدفع المفضلة',
-    optCod: 'عند الاستلام',
+    optCod: 'دفع 50% من المبلغ',
     lblNotes: 'ملاحظات (اسم الكنيسة / اللغة المطلوبة للطباعة)',
     custNotesPh: 'اسم الكنيسة، عدد المجموعات، أو تفاصيل إضافية...',
     submitOrder: 'تأكيد وإرسال الطلب',
@@ -92,6 +92,9 @@ const I18N = {
     fixedKitLbl: 'طقم / كتاب بسعر ثابت',
     quotePill: 'تسعير عند الطلب',
     quoteOrderNote: '',
+    depositLbl: 'المطلوب دفعه الآن (50% من المبلغ):',
+    remainingLbl: 'المتبقي عند الاستلام:',
+    depositQuoteNote: 'سياسة الدفع: دفع 50% من المبلغ عند تأكيد الطلب والباقي عند الاستلام.',
     totalWord: 'الإجمالي',
     cats: {
       all: 'جميع الورش',
@@ -130,7 +133,7 @@ const I18N = {
     sortDesc: 'Price: High to Low',
     footerBrand: 'AlHekaya & More — Coptic Workshops Store',
     footerNote: 'Egyptian paper editions priced in EGP (A3/A4/A5) • Translated international editions quoted upon request.',
-    payCod: 'Cash on Delivery',
+    payCod: '50% Advance Payment',
     tabOrig: 'Original Artwork',
     tabPrints: 'Print PNG Preview',
     compHdr: 'Kit Components:',
@@ -148,7 +151,7 @@ const I18N = {
     lblPhone: 'Mobile / WhatsApp Number',
     lblGov: 'Governorate / Delivery Mode',
     lblPay: 'Preferred Payment Method',
-    optCod: 'Cash on Delivery',
+    optCod: '50% Deposit Payment',
     lblNotes: 'Notes (Church name / Print language edition)',
     custNotesPh: 'Church name, print quantity, or delivery notes...',
     submitOrder: 'Confirm & Place Order',
@@ -169,6 +172,9 @@ const I18N = {
     fixedKitLbl: 'Physical Kit / Book',
     quotePill: 'Pricing TBD · Quote',
     quoteOrderNote: 'Translated editions (EN / IT / FR / DE) are currently being priced — select your preferred sizes & editions to request a quote.',
+    depositLbl: '50% Deposit Required:',
+    remainingLbl: 'Remaining Balance:',
+    depositQuoteNote: 'Payment policy: 50% advance deposit upon quote confirmation.',
     totalWord: 'Total',
     cats: {
       all: 'All Workshops',
@@ -207,7 +213,7 @@ const I18N = {
     sortDesc: 'Prezzo Decrescente',
     footerBrand: 'AlHekaya & More — Negozio Ufficiale',
     footerNote: 'Edizioni tradotte in fase di prezzatura — invia la selezione per un preventivo personalizzato.',
-    payCod: 'Contrassegno',
+    payCod: 'Acconto del 50%',
     tabOrig: 'Arte Originale',
     tabPrints: 'Anteprima Stampa PNG',
     compHdr: 'Contenuto del Kit:',
@@ -225,7 +231,7 @@ const I18N = {
     lblPhone: 'Cellulare / WhatsApp',
     lblGov: 'Città / Modalità Consegna',
     lblPay: 'Metodo di Pagamento',
-    optCod: 'Alla Consegna',
+    optCod: 'Acconto del 50%',
     lblNotes: 'Note (Parrocchia / Lingua richiesta)',
     custNotesPh: 'Nome parrocchia, quantità o note...',
     submitOrder: 'Conferma e Invia Ordine',
@@ -246,6 +252,9 @@ const I18N = {
     fixedKitLbl: 'Kit / Libro Fisico',
     quotePill: 'Prezzo da definire',
     quoteOrderNote: 'I prezzi delle edizioni tradotte sono in fase di definizione — seleziona formati ed edizioni per richiedere un preventivo.',
+    depositLbl: 'Acconto del 50%:',
+    remainingLbl: 'Saldo alla consegna:',
+    depositQuoteNote: 'Modalità di pagamento: acconto del 50% alla conferma.',
     totalWord: 'Totale',
     cats: {
       all: 'Tutti',
@@ -284,7 +293,7 @@ const I18N = {
     sortDesc: 'Prix Décroissant',
     footerBrand: 'AlHekaya & More — Boutique Officielle',
     footerNote: 'Tarifs des éditions traduites bientôt disponibles — envoyez votre sélection pour un devis.',
-    payCod: 'Paiement à la livraison',
+    payCod: 'Acompte de 50%',
     tabOrig: 'Visuel Original',
     tabPrints: 'Aperçu PNG Imprimable',
     compHdr: 'Contenu du Coffret :',
@@ -302,7 +311,7 @@ const I18N = {
     lblPhone: 'Téléphone / WhatsApp',
     lblGov: 'Région / Livraison',
     lblPay: 'Mode de Paiement',
-    optCod: 'À la livraison',
+    optCod: 'Acompte de 50%',
     lblNotes: 'Notes (Église / Langue d’impression)',
     custNotesPh: 'Nom de la paroisse, quantités ou remarques...',
     submitOrder: 'Confirmer et Envoyer',
@@ -323,6 +332,9 @@ const I18N = {
     fixedKitLbl: 'Coffret / Livre',
     quotePill: 'Tarif à définir',
     quoteOrderNote: 'Les tarifs des éditions traduites sont en cours de définition — choisissez vos formats et éditions pour demander un devis.',
+    depositLbl: 'Acompte de 50% requis :',
+    remainingLbl: 'Solde à la livraison :',
+    depositQuoteNote: 'Modalité de paiement : acompte de 50 % à la confirmation.',
     totalWord: 'Total',
     cats: {
       all: 'Tous les Ateliers',
@@ -361,7 +373,7 @@ const I18N = {
     sortDesc: 'Preis: Absteigend',
     footerBrand: 'AlHekaya & More — Workshop Store',
     footerNote: 'Preise für übersetzte Ausgaben folgen in Kürze — Auswahl als unverbindliche Anfrage senden.',
-    payCod: 'Barzahlung bei Lieferung',
+    payCod: '50% Anzahlung',
     tabOrig: 'Originaldesign',
     tabPrints: 'Druck-PNG Vorschau',
     compHdr: 'Enthaltene Teile:',
@@ -379,7 +391,7 @@ const I18N = {
     lblPhone: 'Mobilnummer / WhatsApp',
     lblGov: 'Lieferregion / Digital',
     lblPay: 'Zahlungsart',
-    optCod: 'Bei Lieferung',
+    optCod: '50% Anzahlung',
     lblNotes: 'Hinweise (Gemeinde / gewünschte Drucksprache)',
     custNotesPh: 'Gemeindename, Stückzahl oder Hinweise...',
     submitOrder: 'Bestellung absenden',
@@ -400,6 +412,9 @@ const I18N = {
     fixedKitLbl: 'Holz-Set / Buch',
     quotePill: 'Preis auf Anfrage',
     quoteOrderNote: 'Die Preise der übersetzten Ausgaben werden noch festgelegt — wählen Sie Größe & Ausgabe für eine Preisanfrage.',
+    depositLbl: '50% Anzahlung fällig:',
+    remainingLbl: 'Restbetrag bei Lieferung:',
+    depositQuoteNote: 'Zahlungsbedingung: 50 % Anzahlung bei Bestätigung.',
     totalWord: 'Gesamt',
     cats: {
       all: 'Alle Workshops',
@@ -941,6 +956,10 @@ async function fetchOrders() {
     } else {
       list.innerHTML = orders.map((o) => {
         const totalBadge = o.isQuote ? escapeHtml(t.quotePill) : `${o.totalEgp} ${escapeHtml(t.egp)}`;
+        const depVal = o.depositEgp != null ? o.depositEgp : (Math.round((o.totalEgp || 0) * 50) / 100);
+        const depLine = !o.isQuote && depVal > 0
+          ? `<div style="color:#92400e;font-weight:700;margin-top:3px;">${escapeHtml(t.depositLbl)} ${depVal} ${escapeHtml(t.egp)}</div>`
+          : '';
         return `
           <div class="order-ledger-card">
             <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--crimson);">
@@ -948,6 +967,7 @@ async function fetchOrders() {
               <span>${totalBadge}</span>
             </div>
             <div style="color:var(--ink-secondary);margin-top:4px;">${escapeHtml(o.governorate)} • ${escapeHtml(o.paymentMethod)} • ${escapeHtml(o.phone)}</div>
+            ${depLine}
             <ul style="padding-inline-start:18px;margin-top:6px;">
               ${(o.items || []).map((it) => {
                 const vTxt = it.variantLabel ? ` [${escapeHtml(it.variantLabel)}]` : '';
@@ -1044,9 +1064,11 @@ async function init() {
       const amt = pInfo.isQuote ? escapeHtml(t.quotePill) : `${pInfo.price * ci.qty} ${escapeHtml(t.egp)}`;
       return `<div>• ${escapeHtml(m.title)} (${escapeHtml(varLabel)}) × ${ci.qty} — <strong>${amt}</strong></div>`;
     });
+    const depAmt = Math.round(total * 50) / 100;
+    const remAmt = Math.round((total - depAmt) * 100) / 100;
     const totalLine = isAr
-      ? `<strong>${escapeHtml(t.totalWord)}: ${total} ${escapeHtml(t.egp)}</strong>`
-      : `<strong>${escapeHtml(t.totalWord)}: ${escapeHtml(t.quotePill)}</strong>`;
+      ? `<div><strong>${escapeHtml(t.totalWord)}: ${total} ${escapeHtml(t.egp)}</strong></div><div class="deposit-summary-box">${escapeHtml(t.depositLbl)} <strong>${depAmt} ${escapeHtml(t.egp)}</strong> • ${escapeHtml(t.remainingLbl)} ${remAmt} ${escapeHtml(t.egp)}</div>`
+      : `<div><strong>${escapeHtml(t.totalWord)}: ${escapeHtml(t.quotePill)}</strong></div><div class="deposit-summary-box">${escapeHtml(t.depositQuoteNote)}</div>`;
     $('checkoutSummaryText').innerHTML = `${lines.join('')}<hr style="margin:8px 0;border-color:#e4d7c5"/>${totalLine}`;
     $('checkoutBackdrop').hidden = false;
   });
@@ -1079,6 +1101,11 @@ async function init() {
     }
     const o = res.order;
     const totalStr = o.isQuote ? t.quotePill : `${o.totalEgp} EGP`;
+    const depAmt = o.depositEgp != null ? o.depositEgp : (Math.round((o.totalEgp || 0) * 50) / 100);
+    const remAmt = o.remainingEgp != null ? o.remainingEgp : (Math.round(((o.totalEgp || 0) - depAmt) * 100) / 100);
+    const depositWaLine = o.isQuote
+      ? `Payment Policy: 50% Advance Deposit`
+      : `Deposit (50%): ${depAmt} EGP (Remaining: ${remAmt} EGP)`;
     const waText = [
       `AlHekaya & More Order #${o.orderId} (${o.language.toUpperCase()})`,
       `Name: ${o.customerName}`,
@@ -1088,10 +1115,13 @@ async function init() {
       `Items:`,
       ...o.items.map((it) => `- ${it.title} [${it.variantLabel || 'STD'}] x${it.qty} (${it.isQuote ? t.quotePill : `${it.lineTotal} EGP`})`),
       `Total: ${totalStr}`,
+      depositWaLine,
       o.notes ? `Notes: ${o.notes}` : ''
     ].filter(Boolean).join('\n');
 
-    $('orderReceiptId').textContent = `Order ID: #${o.orderId} • ${totalStr}`;
+    $('orderReceiptId').textContent = o.isQuote
+      ? `Order ID: #${o.orderId} • ${totalStr}`
+      : `Order ID: #${o.orderId} • ${totalStr} (50%: ${depAmt} EGP)`;
     $('whatsappSummaryBox').textContent = waText;
     $('checkoutForm').hidden = true;
     $('orderSuccessView').hidden = false;

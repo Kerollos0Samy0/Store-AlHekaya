@@ -899,11 +899,6 @@ html[dir="rtl"] .drawer-backdrop { justify-content: flex-start; }
   border-color: var(--crimson);
   color: #ffffff;
 }
-.variant-chip.edition-chip.active {
-  background: #7c2d12;
-  border-color: #7c2d12;
-  color: #fef3c7;
-}
 .capacity-hint {
   font-size: 0.74rem;
   font-weight: 700;

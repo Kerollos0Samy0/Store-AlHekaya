@@ -22,11 +22,6 @@ const PAPER_SIZES_DEF = [
   }
 ];
 
-const EDITIONS_DEF = [
-  { code: 'kids', labels: { ar: 'أطفال', en: 'Kids', it: 'Bambini', fr: 'Enfants', de: 'Kinder' } },
-  { code: 'youth', labels: { ar: 'شباب', en: 'Youth', it: 'Giovani', fr: 'Jeunes', de: 'Jugend' } }
-];
-
 const I18N = {
   ar: {
     dir: 'rtl',
@@ -36,7 +31,7 @@ const I18N = {
     cartLabel: 'السلة',
     heroKicker: 'الأرشيف الكامل والمطبوعات الأصلية • 42 ورشة تعليمية',
     heroTitle: 'مكتبة ورش الحكاية ومافيها للتعليم الكنسي والتفاعلي',
-    heroLead: 'لوحات، خرائط، بطاقات تمثيل، قصص تلوين، وألعاب خشبية بمقاسات A3 و A4 و A5 ونسختين (أطفال وشباب) — متاحة بالعربية واللغات المترجمة.',
+    heroLead: 'لوحات، خرائط، بطاقات تمثيل، قصص تلوين، وألعاب خشبية بمقاسات A3 و A4 و A5 — متاحة بالعربية واللغات المترجمة.',
     heroCta: 'تصفح جميع الورش (42)',
     heroBest: 'عرض الأكثر مبيعاً',
     mWorkshops: 'ورشة متكاملة',
@@ -52,7 +47,7 @@ const I18N = {
     sortAsc: 'السعر: من الأقل',
     sortDesc: 'السعر: من الأعلى',
     footerBrand: 'الحكاية ومافيها — متجر الورش الكنسية',
-    footerNote: 'الورش الورقية المصرية بمقاسات A3 (90 ج.م) و A4 (60 ج.م) و A5 (25 ج.م) • نسخ أطفال وشباب.',
+    footerNote: 'الورش الورقية المصرية بمقاسات A3 (90 ج.م) و A4 (60 ج.م) و A5 (25 ج.م).',
     payCod: 'دفع 50% من المبلغ',
     tabOrig: 'التصميم الأصلي',
     tabPrints: 'نسخة الطباعة PNG',
@@ -87,8 +82,6 @@ const I18N = {
     egp: 'ج.م',
     printReady: 'ملفات PNG',
     sizeLbl: 'المقاس:',
-    editionLbl: 'النسخة:',
-    bothEditionsNote: 'متاحة بنسختين: أطفال وشباب',
     fixedKitLbl: 'طقم / كتاب بسعر ثابت',
     quotePill: 'تسعير عند الطلب',
     quoteOrderNote: '',
@@ -98,6 +91,8 @@ const I18N = {
     totalWord: 'الإجمالي',
     cats: {
       all: 'جميع الورش',
+      primary_workshops: 'ورش ابتدائي',
+      youth_workshops: 'ورش شباب',
       liturgical_seasons: 'المواسم والأعياد',
       new_testament: 'العهد الجديد وبولس',
       old_testament: 'العهد القديم',
@@ -167,17 +162,17 @@ const I18N = {
     egp: 'EGP',
     printReady: 'Print PNGs',
     sizeLbl: 'Size:',
-    editionLbl: 'Edition:',
-    bothEditionsNote: 'Available in 2 Editions: Kids & Youth',
     fixedKitLbl: 'Physical Kit / Book',
     quotePill: 'Pricing TBD · Quote',
-    quoteOrderNote: 'Translated editions (EN / IT / FR / DE) are currently being priced — select your preferred sizes & editions to request a quote.',
+    quoteOrderNote: 'Translated editions (EN / IT / FR / DE) are currently being priced — select your preferred sizes to request a quote.',
     depositLbl: '50% Deposit Required:',
     remainingLbl: 'Remaining Balance:',
     depositQuoteNote: 'Payment policy: 50% advance deposit upon quote confirmation.',
     totalWord: 'Total',
     cats: {
       all: 'All Workshops',
+      primary_workshops: 'Primary Workshops',
+      youth_workshops: 'Youth Workshops',
       liturgical_seasons: 'Liturgical Seasons',
       new_testament: 'New Testament & Paul',
       old_testament: 'Old Testament',
@@ -247,17 +242,17 @@ const I18N = {
     egp: 'EGP',
     printReady: 'PNG Stampa',
     sizeLbl: 'Formato:',
-    editionLbl: 'Edizione:',
-    bothEditionsNote: '2 Edizioni: Bambini & Giovani',
     fixedKitLbl: 'Kit / Libro Fisico',
     quotePill: 'Prezzo da definire',
-    quoteOrderNote: 'I prezzi delle edizioni tradotte sono in fase di definizione — seleziona formati ed edizioni per richiedere un preventivo.',
+    quoteOrderNote: 'I prezzi delle edizioni tradotte sono in fase di definizione — seleziona i formati per richiedere un preventivo.',
     depositLbl: 'Acconto del 50%:',
     remainingLbl: 'Saldo alla consegna:',
     depositQuoteNote: 'Modalità di pagamento: acconto del 50% alla conferma.',
     totalWord: 'Totale',
     cats: {
       all: 'Tutti',
+      primary_workshops: 'Laboratori Bambini',
+      youth_workshops: 'Laboratori Giovani',
       liturgical_seasons: 'Tempi Liturgici',
       new_testament: 'Nuovo Testamento e Paolo',
       old_testament: 'Antico Testamento',
@@ -327,17 +322,17 @@ const I18N = {
     egp: 'EGP',
     printReady: 'PNG Prêts',
     sizeLbl: 'Format :',
-    editionLbl: 'Édition :',
-    bothEditionsNote: '2 Éditions : Enfants & Jeunes',
     fixedKitLbl: 'Coffret / Livre',
     quotePill: 'Tarif à définir',
-    quoteOrderNote: 'Les tarifs des éditions traduites sont en cours de définition — choisissez vos formats et éditions pour demander un devis.',
+    quoteOrderNote: 'Les tarifs des éditions traduites sont en cours de définition — choisissez vos formats pour demander un devis.',
     depositLbl: 'Acompte de 50% requis :',
     remainingLbl: 'Solde à la livraison :',
     depositQuoteNote: 'Modalité de paiement : acompte de 50 % à la confirmation.',
     totalWord: 'Total',
     cats: {
       all: 'Tous les Ateliers',
+      primary_workshops: 'Ateliers Enfants',
+      youth_workshops: 'Ateliers Jeunes',
       liturgical_seasons: 'Temps Liturgiques',
       new_testament: 'Nouveau Testament & Paul',
       old_testament: 'Ancien Testament',
@@ -407,17 +402,17 @@ const I18N = {
     egp: 'EGP',
     printReady: 'Druck-PNGs',
     sizeLbl: 'Größe:',
-    editionLbl: 'Ausgabe:',
-    bothEditionsNote: '2 Ausgaben: Kinder & Jugend',
     fixedKitLbl: 'Holz-Set / Buch',
     quotePill: 'Preis auf Anfrage',
-    quoteOrderNote: 'Die Preise der übersetzten Ausgaben werden noch festgelegt — wählen Sie Größe & Ausgabe für eine Preisanfrage.',
+    quoteOrderNote: 'Die Preise der übersetzten Ausgaben werden noch festgelegt — wählen Sie die gewünschte Größe für eine Preisanfrage.',
     depositLbl: '50% Anzahlung fällig:',
     remainingLbl: 'Restbetrag bei Lieferung:',
     depositQuoteNote: 'Zahlungsbedingung: 50 % Anzahlung bei Bestätigung.',
     totalWord: 'Gesamt',
     cats: {
       all: 'Alle Workshops',
+      primary_workshops: 'Kinder-Workshops',
+      youth_workshops: 'Jugend-Workshops',
       liturgical_seasons: 'Kirchenjahr & Feste',
       new_testament: 'Neues Testament & Paulus',
       old_testament: 'Altes Testament',
@@ -432,12 +427,17 @@ const I18N = {
 
 function normalizeCart(rawCart) {
   if (!Array.isArray(rawCart)) return [];
-  return rawCart.map((c) => ({
-    index: Number(c.index),
-    size: c.size || 'A3',
-    edition: c.edition || 'youth',
-    qty: Math.max(1, Number(c.qty) || 1),
-  }));
+  const byKey = new Map();
+  for (const c of rawCart) {
+    const index = Number(c.index);
+    const size = c.size || 'A3';
+    const qty = Math.max(1, Number(c.qty) || 1);
+    const key = `${index}::${size}`;
+    const prev = byKey.get(key);
+    if (prev) prev.qty += qty;
+    else byKey.set(key, { index, size, qty });
+  }
+  return Array.from(byKey.values());
 }
 
 const state = {
@@ -460,7 +460,6 @@ function getVariant(idx) {
     const w = state.workshops.find((x) => x.index === idx);
     state.selectedVariants[idx] = {
       size: w && w.pricing_mode === 'paper_tiers' ? (w.default_size || 'A3') : 'STD',
-      edition: (w && w.default_edition) || 'youth',
     };
   }
   return state.selectedVariants[idx];
@@ -480,14 +479,13 @@ function getPriceInfo(w, lang, size) {
   return { isQuote: false, price: pr, display: `${pr} ${t.egp}` };
 }
 
-function formatVariantSummary(w, lang, size, edition) {
-  const edDef = EDITIONS_DEF.find((e) => e.code === edition) || EDITIONS_DEF[1];
-  const edText = edDef.labels[lang] || edDef.labels.ar;
+function formatVariantSummary(w, lang, size) {
+  const t = I18N[lang] || I18N.ar;
   if (w && w.pricing_mode === 'paper_tiers') {
     const szDef = PAPER_SIZES_DEF.find((s) => s.code === size) || PAPER_SIZES_DEF[0];
-    return `${szDef.code} (${szDef.dims} · ${szDef.cap[lang] || szDef.cap.ar}) • ${edText}`;
+    return `${szDef.code} (${szDef.dims} · ${szDef.cap[lang] || szDef.cap.ar})`;
   }
-  return edText;
+  return t.fixedKitLbl;
 }
 
 function escapeHtml(str) {
@@ -498,7 +496,7 @@ function escapeHtml(str) {
 
 function detectAgeBucket(ageText) {
   const t = String(ageText || '').toLowerCase();
-  if (/primary|طفل|أطفال|ابتدائي|4–10|6–12|bambini|enfants|kinder|elementar|primaire|grundschul/.test(t)) return 'primary';
+  if (/primary|طفل|أطفال|ابتدائي|8\+|ages 8|ab 8|4–10|6–12|bambini|enfants|kinder|elementar|primaire|grundschul/.test(t)) return 'primary';
   if (/youth|شباب|إعدادي|ثانوي|teens|giovani|jeunes|jugend/.test(t)) return 'youth';
   return 'family';
 }
@@ -523,11 +521,10 @@ function renderSizeGuideStrip() {
     const priceBit = isAr ? ` — <strong>${s.price} ${escapeHtml(t.egp)}</strong>` : '';
     return `<span class="size-guide-pill"><strong>${s.code} (${s.dims})</strong> · ${escapeHtml(capTxt)}${priceBit}</span>`;
   }).join('');
-  const edPill = `<span class="size-guide-pill edition-note">${escapeHtml(t.bothEditionsNote)}</span>`;
   const quoteBar = !isAr && t.quoteOrderNote
     ? `<span class="size-guide-pill quote-notice">${escapeHtml(t.quoteOrderNote)}</span>`
     : '';
-  strip.innerHTML = sizePills + edPill + quoteBar;
+  strip.innerHTML = sizePills + quoteBar;
 }
 
 function applyUiTranslations() {
@@ -591,7 +588,7 @@ function applyUiTranslations() {
 function renderCategoryTabs() {
   const t = I18N[state.lang];
   const bar = $('categoryBar');
-  const order = ['all', 'liturgical_seasons', 'new_testament', 'old_testament', 'christmas_saints', 'theology_church', 'card_games', 'wood_laser_kits', 'story_coloring_books'];
+  const order = ['all', 'primary_workshops', 'youth_workshops', 'liturgical_seasons', 'new_testament', 'old_testament', 'christmas_saints', 'theology_church', 'card_games', 'wood_laser_kits', 'story_coloring_books'];
   bar.innerHTML = order.map((cat) => {
     const active = state.category === cat ? 'active' : '';
     return `<button type="button" class="cat-tab ${active}" data-cat="${cat}" id="catTab_${cat}">${escapeHtml(t.cats[cat] || cat)}</button>`;
@@ -613,7 +610,8 @@ function getFilteredWorkshops() {
     if (state.category !== 'all' && w.meta.ar.category !== state.category && m.category !== state.category) {
       if (!matchCategory(w, state.category)) return false;
     }
-    if (state.age !== 'all' && detectAgeBucket(m.age_group) !== state.age) return false;
+    const ageBucket = w.stage_bucket ? (w.stage_bucket === 'all_ages' ? 'family' : w.stage_bucket) : detectAgeBucket(m.age_group);
+    if (state.age !== 'all' && ageBucket !== state.age) return false;
     if (q) {
       const hay = `${m.title} ${m.subtitle} ${m.description} ${m.biblical_ref} ${w.folder_name}`.toLowerCase();
       if (!hay.includes(q)) return false;
@@ -656,6 +654,13 @@ const CAT_MAP_BY_INDEX = {
 };
 
 function matchCategory(w, target) {
+  if (target === 'primary_workshops' || target === 'youth_workshops') {
+    if (Array.isArray(w.stage_categories)) return w.stage_categories.includes(target);
+    const bucket = detectAgeBucket((w.meta && w.meta.ar && w.meta.ar.age_group) || '');
+    return target === 'primary_workshops'
+      ? (bucket === 'primary' || bucket === 'family')
+      : (bucket === 'youth' || bucket === 'family');
+  }
   return (CAT_MAP_BY_INDEX[w.index] || 'old_testament') === target;
 }
 
@@ -672,11 +677,6 @@ function buildCardVariantControls(w) {
   const t = I18N[state.lang];
   const isAr = state.lang === 'ar';
   const v = getVariant(w.index);
-  const edButtons = EDITIONS_DEF.map((e) => {
-    const active = v.edition === e.code ? 'active' : '';
-    const lbl = e.labels[state.lang] || e.labels.ar;
-    return `<button type="button" class="variant-chip edition-chip ${active}" onclick="selectVariant(${w.index}, 'edition', '${e.code}')">${escapeHtml(lbl)}</button>`;
-  }).join('');
 
   if (w.pricing_mode === 'paper_tiers') {
     const szButtons = PAPER_SIZES_DEF.map((s) => {
@@ -690,7 +690,6 @@ function buildCardVariantControls(w) {
       <div class="card-variants">
         <div class="variant-row">${szButtons}</div>
         <div class="capacity-hint">${escapeHtml(capTxt)}</div>
-        <div class="variant-row"><span class="variant-row-lbl">${escapeHtml(t.editionLbl)}</span>${edButtons}</div>
       </div>
     `;
   }
@@ -698,7 +697,6 @@ function buildCardVariantControls(w) {
   return `
     <div class="card-variants">
       <div class="capacity-hint">${escapeHtml(t.fixedKitLbl)}</div>
-      <div class="variant-row"><span class="variant-row-lbl">${escapeHtml(t.editionLbl)}</span>${edButtons}</div>
     </div>
   `;
 }
@@ -753,12 +751,6 @@ function renderModalVariants(idx) {
   const pInfo = getPriceInfo(w, state.lang, v.size);
   $('modalPrice').textContent = pInfo.display;
 
-  const edBtns = EDITIONS_DEF.map((e) => {
-    const active = v.edition === e.code ? 'active' : '';
-    const lbl = e.labels[state.lang] || e.labels.ar;
-    return `<button type="button" class="variant-chip edition-chip ${active}" onclick="selectVariant(${idx}, 'edition', '${e.code}')">${escapeHtml(lbl)}</button>`;
-  }).join('');
-
   let szHtml = '';
   if (w.pricing_mode === 'paper_tiers') {
     const szBtns = PAPER_SIZES_DEF.map((s) => {
@@ -778,10 +770,7 @@ function renderModalVariants(idx) {
     szHtml = `<div class="capacity-hint">${escapeHtml(t.fixedKitLbl)}</div>`;
   }
 
-  $('modalVariantSelectors').innerHTML = `
-    ${szHtml}
-    <div class="variant-row"><span class="variant-row-lbl">${escapeHtml(t.editionLbl)}</span>${edBtns}</div>
-  `;
+  $('modalVariantSelectors').innerHTML = szHtml;
 }
 
 window.openDetailModal = function (idx) {
@@ -813,10 +802,9 @@ window.addToCart = function (idx, btnEl) {
   const w = state.workshops.find((x) => x.index === idx);
   const v = getVariant(idx);
   const sz = w && w.pricing_mode === 'paper_tiers' ? v.size : 'STD';
-  const ed = v.edition;
-  const existing = state.cart.find((c) => c.index === idx && c.size === sz && c.edition === ed);
+  const existing = state.cart.find((c) => c.index === idx && c.size === sz);
   if (existing) existing.qty += 1;
-  else state.cart.push({ index: idx, size: sz, edition: ed, qty: 1 });
+  else state.cart.push({ index: idx, size: sz, qty: 1 });
   saveCart();
   renderCart();
 
@@ -827,12 +815,12 @@ window.addToCart = function (idx, btnEl) {
   }
 };
 
-window.changeQty = function (idx, size, edition, delta) {
-  const item = state.cart.find((c) => c.index === idx && c.size === size && c.edition === edition);
+window.changeQty = function (idx, size, delta) {
+  const item = state.cart.find((c) => c.index === idx && c.size === size);
   if (!item) return;
   item.qty += delta;
   if (item.qty <= 0) {
-    state.cart = state.cart.filter((c) => !(c.index === idx && c.size === size && c.edition === edition));
+    state.cart = state.cart.filter((c) => !(c.index === idx && c.size === size));
   }
   saveCart();
   renderCart();
@@ -857,7 +845,7 @@ function renderCart() {
     const pInfo = getPriceInfo(w, state.lang, ci.size);
     const line = pInfo.price * ci.qty;
     subtotal += line;
-    const varLabel = formatVariantSummary(w, state.lang, ci.size, ci.edition);
+    const varLabel = formatVariantSummary(w, state.lang, ci.size);
     const priceLine = pInfo.isQuote
       ? `${escapeHtml(t.quotePill)} × ${ci.qty}`
       : `${pInfo.price} ${escapeHtml(t.egp)} × ${ci.qty} = ${line} ${escapeHtml(t.egp)}`;
@@ -869,9 +857,9 @@ function renderCart() {
           <div class="cart-row-variant">${escapeHtml(varLabel)}</div>
           <div class="cart-row-price">${priceLine}</div>
           <div class="qty-bar">
-            <button type="button" class="qty-btn" onclick="changeQty(${w.index}, '${escapeHtml(ci.size)}', '${escapeHtml(ci.edition)}', -1)">−</button>
+            <button type="button" class="qty-btn" onclick="changeQty(${w.index}, '${escapeHtml(ci.size)}', -1)">−</button>
             <span>${ci.qty}</span>
-            <button type="button" class="qty-btn" onclick="changeQty(${w.index}, '${escapeHtml(ci.size)}', '${escapeHtml(ci.edition)}', 1)">+</button>
+            <button type="button" class="qty-btn" onclick="changeQty(${w.index}, '${escapeHtml(ci.size)}', 1)">+</button>
           </div>
         </div>
       </div>
@@ -898,7 +886,6 @@ function createLocalFallbackOrder(payload) {
   const cleanItems = (payload.items || []).map((it) => {
     const w = wMap.get(Number(it.index));
     const qty = Math.max(1, parseInt(it.qty, 10) || 1);
-    const edCode = it.edition === 'kids' ? 'kids' : 'youth';
     const isPaper = w && w.pricing_mode === 'paper_tiers';
     const szCode = isPaper ? (['A3', 'A4', 'A5'].includes(it.size) ? it.size : (w.default_size || 'A3')) : 'STD';
     const pInfo = w ? getPriceInfo(w, lang, szCode) : { isQuote, price: 0 };
@@ -910,8 +897,7 @@ function createLocalFallbackOrder(payload) {
       index: Number(it.index),
       title: m.title,
       size: szCode,
-      edition: edCode,
-      variantLabel: formatVariantSummary(w, lang, szCode, edCode),
+      variantLabel: formatVariantSummary(w, lang, szCode),
       isQuote,
       qty,
       unitPrice,
@@ -1077,7 +1063,7 @@ async function init() {
       const m = w.meta[state.lang] || w.meta.en;
       const pInfo = getPriceInfo(w, state.lang, ci.size);
       total += pInfo.price * ci.qty;
-      const varLabel = formatVariantSummary(w, state.lang, ci.size, ci.edition);
+      const varLabel = formatVariantSummary(w, state.lang, ci.size);
       const amt = pInfo.isQuote ? escapeHtml(t.quotePill) : `${pInfo.price * ci.qty} ${escapeHtml(t.egp)}`;
       return `<div>• ${escapeHtml(m.title)} (${escapeHtml(varLabel)}) × ${ci.qty} — <strong>${amt}</strong></div>`;
     });

@@ -112,9 +112,12 @@ const PAPER_SIZE_META = {
   },
 };
 
-const EDITION_META = {
-  kids: { ar: 'أطفال', en: 'Kids', it: 'Bambini', fr: 'Enfants', de: 'Kinder' },
-  youth: { ar: 'شباب', en: 'Youth', it: 'Giovani', fr: 'Jeunes', de: 'Jugend' },
+const FIXED_KIT_LABEL = {
+  ar: 'طقم / كتاب بسعر ثابت',
+  en: 'Physical Kit / Book',
+  it: 'Kit / Libro Fisico',
+  fr: 'Coffret / Livre',
+  de: 'Holz-Set / Buch',
 };
 
 app.post('/api/orders', (req, res) => {
@@ -133,19 +136,18 @@ app.post('/api/orders', (req, res) => {
     const w = priceMap.get(Number(it.index));
     if (!w) continue;
     const qty = Math.max(1, Math.min(100, parseInt(it.qty, 10) || 1));
-    const edition = it.edition === 'kids' || it.edition === 'youth' ? it.edition : (w.default_edition || 'youth');
-    const editionLbl = EDITION_META[edition][lang] || EDITION_META[edition].ar;
 
     let size = 'STD';
     let unitPrice = 0;
-    let variantParts = [editionLbl];
+    let variantLabel = '';
 
     if (w.pricing_mode === 'paper_tiers') {
       size = PAPER_SIZE_META[it.size] ? it.size : (w.default_size || 'A3');
       const szMeta = PAPER_SIZE_META[size];
-      variantParts.unshift(szMeta[lang] || szMeta.ar);
+      variantLabel = szMeta[lang] || szMeta.ar;
       unitPrice = isTranslatedQuote ? 0 : szMeta.price;
     } else {
+      variantLabel = FIXED_KIT_LABEL[lang] || FIXED_KIT_LABEL.ar;
       unitPrice = isTranslatedQuote ? 0 : (w.price_egp || 80);
     }
 
@@ -154,8 +156,7 @@ app.post('/api/orders', (req, res) => {
       index: w.index,
       title: (w.meta[lang] || w.meta.ar || w.meta.en).title,
       size,
-      edition,
-      variantLabel: variantParts.join(' • '),
+      variantLabel,
       isQuote: isTranslatedQuote,
       qty,
       unitPrice,

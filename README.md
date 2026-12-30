@@ -9,7 +9,7 @@ Multilingual e-commerce & quote catalog storefront for **42 Coptic Biblical & Li
   - `A4` (`20×30` cm — fits 5 people): `60 EGP`
   - `A5` (`15×20` cm — fits 1 person): `25 EGP`
   - Fixed-price physical kits & books retain fixed pricing while offering editions.
-- **Two Editions**: Kids (`أطفال`) & Youth (`شباب`) selectable per card and in detail modal.
+- **Stage Categories**: Separate categories for **Primary Workshops (`ورش ابتدائي`)** and **Youth Workshops (`ورش شباب`)** (with shared all-ages workshops included in both), alongside thematic categories and age-group filter.
 - **Translated Quote Mode**: Foreign language editions (`en`, `it`, `fr`, `de`) display quote-request status (`quote_requested`) cleanly until international pricing is finalized.
 - **Payment Policy**: Supports Instapay, Vodafone Cash, Visa/Card, and **50% advance deposit (`دفع 50% من المبلغ`)** with balance upon delivery.
 - **WhatsApp Order Summary & Orders Ledger**: Generates ready-to-copy order summaries and persists orders in `data/orders.json`.

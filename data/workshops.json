@@ -85,29 +85,29 @@
         }
       }
     ],
-    "editions": [
+    "translated_pricing_status": "pricing_pending",
+    "stage_categories": [
       {
-        "code": "kids",
+        "code": "primary_workshops",
         "labels": {
-          "ar": "أطفال",
-          "en": "Kids",
-          "it": "Bambini",
-          "fr": "Enfants",
-          "de": "Kinder"
+          "ar": "ورش ابتدائي",
+          "en": "Primary Workshops",
+          "it": "Laboratori Bambini",
+          "fr": "Ateliers Enfants",
+          "de": "Kinder-Workshops"
         }
       },
       {
-        "code": "youth",
+        "code": "youth_workshops",
         "labels": {
-          "ar": "شباب",
-          "en": "Youth",
-          "it": "Giovani",
-          "fr": "Jeunes",
-          "de": "Jugend"
+          "ar": "ورش شباب",
+          "en": "Youth Workshops",
+          "it": "Laboratori Giovani",
+          "fr": "Ateliers Jeunes",
+          "de": "Jugend-Workshops"
         }
       }
-    ],
-    "translated_pricing_status": "pricing_pending"
+    ]
   },
   "workshops": [
     {
@@ -126,7 +126,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -174,7 +173,11 @@
           "description": "Interaktives Schauspiel- & Ratespiel (2–8 Spieler • 20–40 Min.) — gestaltet für Ab 8 Jahren (Kartenspiele, Altes Testament (Genesis – Makkabäer)).",
           "biblical_ref": "Altes Testament (Genesis – Makkabäer)"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 2,
@@ -196,7 +199,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -244,7 +246,11 @@
           "description": "Von der Auferstehung bis Pfingsten (7 Sonntage & Bibelstellen) — gestaltet für Jugend & Mittelstufe (Kirchenjahr & Feste, Johannesevangelium (3, 4, 6, 12, 14–16, 20) & Apostelgeschichte (1, 4)).",
           "biblical_ref": "Johannesevangelium (3, 4, 6, 12, 14–16, 20) & Apostelgeschichte (1, 4)"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 3,
@@ -266,7 +272,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -314,7 +319,12 @@
           "description": "Die 7 Fastensonntage bis Palmsonntag & Auferstehung — gestaltet für Alle Altersgruppen (Kirchenjahr & Feste, Matthäus (4, 6, 21) • Lukas (15) • Johannes (4, 5, 9) • Römer (12,1)).",
           "biblical_ref": "Matthäus (4, 6, 21) • Lukas (15) • Johannes (4, 5, 9) • Römer (12,1)"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops",
+        "youth_workshops"
+      ],
+      "stage_bucket": "all_ages"
     },
     {
       "index": 4,
@@ -336,7 +346,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -384,7 +393,12 @@
           "description": "Von Palmsonntag bis zur Auferstehung (Bestseller) — gestaltet für Alle Altersgruppen (Kirchenjahr & Feste, Sach 9,9; Jes 5; Dan 7; Ps 22/41/116; Hos 13,14; Mt 21–28; Joh 13–19).",
           "biblical_ref": "Sach 9,9; Jes 5; Dan 7; Ps 22/41/116; Hos 13,14; Mt 21–28; Joh 13–19"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops",
+        "youth_workshops"
+      ],
+      "stage_bucket": "all_ages"
     },
     {
       "index": 5,
@@ -402,7 +416,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -450,7 +463,12 @@
           "description": "Eine Reise durch dein Buch: Altes Testament & Spätschriften — gestaltet für Alle Altersgruppen (Premium Holz- & Laser-Sets, Alle 46 Bücher des Alten Testaments & Biblischer Zeitstrahl).",
           "biblical_ref": "Alle 46 Bücher des Alten Testaments & Biblischer Zeitstrahl"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops",
+        "youth_workshops"
+      ],
+      "stage_bucket": "all_ages"
     },
     {
       "index": 6,
@@ -472,7 +490,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -520,7 +537,11 @@
           "description": "Illustrierte Karte der Sieben Siegel & Vier Apokalyptischen Reiter — gestaltet für Jugend & Mittelstufe (Neues Testament, Offenbarung 6 & Offb 2,10 ('Sei getreu bis in den Tod, so will ich dir die Krone des Lebens geben')).",
           "biblical_ref": "Offenbarung 6 & Offb 2,10 ('Sei getreu bis in den Tod, so will ich dir die Krone des Lebens geben')"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 7,
@@ -542,7 +563,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -590,7 +610,11 @@
           "description": "Von Trauer zu Freude... und von Gefahr zu Rettung — gestaltet für Jugend & Mittelstufe (Altes Testament, Buch Ester (Kapitel 1–4)).",
           "biblical_ref": "Buch Ester (Kapitel 1–4)"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 8,
@@ -612,7 +636,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -660,7 +683,11 @@
           "description": "Alles geschah nach göttlicher Fügung zur Rettung seines Volkes — gestaltet für Jugend & Mittelstufe (Altes Testament, Buch Ester (Kapitel 5–10)).",
           "biblical_ref": "Buch Ester (Kapitel 5–10)"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 9,
@@ -682,7 +709,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -730,7 +756,11 @@
           "description": "Interaktiver Workshop zur Apostelgeschichte — gestaltet für Jugend & Mittelstufe (Neues Testament, Apostelgeschichte (Kapitel 1–12)).",
           "biblical_ref": "Apostelgeschichte (Kapitel 1–12)"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 10,
@@ -752,7 +782,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -800,7 +829,11 @@
           "description": "Vom Tempel in Jerusalem über Samarien nach Kafarnaum — gestaltet für Jugend & Mittelstufe (Neues Testament, Johannes 2,13 – 4,54; Markus 6,17).",
           "biblical_ref": "Johannes 2,13 – 4,54; Markus 6,17"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 11,
@@ -822,7 +855,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -870,7 +902,12 @@
           "description": "Von Goschen durch das Schilfmeer und den Sinai bis zum Jordan — gestaltet für Alle Altersgruppen (Altes Testament, 2. Buch Mose / Exodus (Kapitel 7–20)).",
           "biblical_ref": "2. Buch Mose / Exodus (Kapitel 7–20)"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops",
+        "youth_workshops"
+      ],
+      "stage_bucket": "all_ages"
     },
     {
       "index": 12,
@@ -892,7 +929,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -940,7 +976,11 @@
           "description": "Vom Vater allein ausgehend — Von Vater & Sohn gesandt (12 Punkte) — gestaltet für Jugend & Mitarbeiter (Glaubenslehre & Kirchengeschichte, Joh 14,16–26; 15,26; 16,7; 20,22; Gal 4,6; Apg 2,33 & Glaubensbekenntnis).",
           "biblical_ref": "Joh 14,16–26; 15,26; 16,7; 20,22; Gal 4,6; Apg 2,33 & Glaubensbekenntnis"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 13,
@@ -962,7 +1002,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1010,7 +1049,11 @@
           "description": "10 illustrierte Stationen von Kreuzigung bis Thomas — gestaltet für Grundschule (Kirchenjahr & Feste, Johannesevangelium (Kapitel 19–20)).",
           "biblical_ref": "Johannesevangelium (Kapitel 19–20)"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 14,
@@ -1032,7 +1075,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1080,7 +1122,11 @@
           "description": "Kreuzigung, Grablegung, Auferstehung, Erscheinungen & Himmelfahrt — gestaltet für Jugend & Mittelstufe (Kirchenjahr & Feste, Mt 27–28 • Mk 15–16 • Lk 23–24 • Joh 19–21).",
           "biblical_ref": "Mt 27–28 • Mk 15–16 • Lk 23–24 • Joh 19–21"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 15,
@@ -1102,7 +1148,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1150,7 +1195,11 @@
           "description": "Nicäa (325 n. Chr.) • Konstantinopel I (381 n. Chr.) • Ephesus (431 n. Chr.) — gestaltet für Jugend & Mitarbeiter (Glaubenslehre & Kirchengeschichte, Koptische Kirchengeschichte & Nicäno-Konstantinopolitanum).",
           "biblical_ref": "Koptische Kirchengeschichte & Nicäno-Konstantinopolitanum"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 16,
@@ -1172,7 +1221,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1220,7 +1268,11 @@
           "description": "Doppel-Workshop für Kinder: 7 Schöpfungstage + Arche Noah füllen — gestaltet für Kita & Grundschule (Altes Testament, 1. Buch Mose / Genesis (Kapitel 1–9)).",
           "biblical_ref": "1. Buch Mose / Genesis (Kapitel 1–9)"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 17,
@@ -1242,7 +1294,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1290,7 +1341,11 @@
           "description": "Das Leben des heiligen Nikolaus von Myra in 10 Stationen — gestaltet für Grundschule (Weihnachten & Heilige, Koptisches Synaxarium (10. Kiahk) — Hl. Nikolaus).",
           "biblical_ref": "Koptisches Synaxarium (10. Kiahk) — Hl. Nikolaus"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 18,
@@ -1312,7 +1367,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1360,7 +1414,11 @@
           "description": "Historische Studie (270–343 n. Chr.) & Reliquienübertragung (1087) — gestaltet für Jugend & Mittelstufe (Weihnachten & Heilige, Alte Kirchengeschichte (270–343 n. Chr.)).",
           "biblical_ref": "Alte Kirchengeschichte (270–343 n. Chr.)"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 19,
@@ -1382,7 +1440,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1430,7 +1487,11 @@
           "description": "Von Taufe & Versuchung bis zur Hochzeit zu Kana & Kafarnaum — gestaltet für Jugend & Mittelstufe (Neues Testament, Die Vier Evangelien — Beginn des Wirkens).",
           "biblical_ref": "Die Vier Evangelien — Beginn des Wirkens"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 20,
@@ -1452,7 +1513,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1500,7 +1560,11 @@
           "description": "Farbcodiertes Karten-Puzzle der Stammesgebiete in Kanaan — gestaltet für Grundschule & Mittelstufe (Altes Testament, Buch Josua (Kapitel 13–19)).",
           "biblical_ref": "Buch Josua (Kapitel 13–19)"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 21,
@@ -1522,7 +1586,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1570,7 +1633,11 @@
           "description": "Anordnung von Kreuz, Abendmahl, 12 Aposteln & Hauptikonen — gestaltet für Grundschule & Mittelstufe (Glaubenslehre & Kirchengeschichte, Koptisch-orthodoxe Liturgie & Kirchenbau).",
           "biblical_ref": "Koptisch-orthodoxe Liturgie & Kirchenbau"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 22,
@@ -1588,7 +1655,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1636,7 +1702,11 @@
           "description": "Spannende Geschichten aus dem Leben des Propheten Mose für Kinder — gestaltet für Kinder & Grundschule (Geschichten- & Malbücher, 2. Buch Mose / Exodus — Leben des Mose).",
           "biblical_ref": "2. Buch Mose / Exodus — Leben des Mose"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 23,
@@ -1658,7 +1728,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1706,7 +1775,12 @@
           "description": "Von der Verkündigung über Bethlehem bis zur Flucht nach Ägypten — gestaltet für Alle Altersgruppen (Neues Testament, Lukas 1–2 • Matthäus 1–2).",
           "biblical_ref": "Lukas 1–2 • Matthäus 1–2"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops",
+        "youth_workshops"
+      ],
+      "stage_bucket": "all_ages"
     },
     {
       "index": 24,
@@ -1728,7 +1802,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1776,7 +1849,12 @@
           "description": "Vorhof, Heiliges & Allerheiligstes interaktiv gestalten — gestaltet für Alle Altersgruppen (Altes Testament, Exodus 25–40 • Hebräer 9).",
           "biblical_ref": "Exodus 25–40 • Hebräer 9"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops",
+        "youth_workshops"
+      ],
+      "stage_bucket": "all_ages"
     },
     {
       "index": 25,
@@ -1798,7 +1876,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1846,7 +1923,12 @@
           "description": "Kirchenplan & alle 12 Stationen (Ort, Psalm, Evangelium & Antwortgesang) — gestaltet für Alle Altersgruppen (Glaubenslehre & Kirchengeschichte, Koptisch-orthodoxe Liturgie — Fest des Heiligen Kreuzes).",
           "biblical_ref": "Koptisch-orthodoxe Liturgie — Fest des Heiligen Kreuzes"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops",
+        "youth_workshops"
+      ],
+      "stage_bucket": "all_ages"
     },
     {
       "index": 26,
@@ -1868,7 +1950,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1916,7 +1997,11 @@
           "description": "1. Reise • 2. Reise • 3. Reise • Reise nach Rom — gestaltet für Jugend & Mittelstufe (Neues Testament, Apostelgeschichte (Kapitel 13–28)).",
           "biblical_ref": "Apostelgeschichte (Kapitel 13–28)"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 27,
@@ -1934,7 +2019,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -1982,7 +2066,11 @@
           "description": "Holz-Spielbrett mit 28 Städten, Figuren-Tokens & Ereigniskarten — gestaltet für Jugend & Mittelstufe (Premium Holz- & Laser-Sets, Apostelgeschichte (13–28)).",
           "biblical_ref": "Apostelgeschichte (13–28)"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 28,
@@ -2000,7 +2088,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2048,7 +2135,11 @@
           "description": "Komplettes 4er-Papier-Set zu den Reisen des heiligen Paulus — gestaltet für Jugend & Mittelstufe (Neues Testament, Apostelgeschichte (Kapitel 13–28)).",
           "biblical_ref": "Apostelgeschichte (Kapitel 13–28)"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 29,
@@ -2070,7 +2161,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2118,7 +2208,11 @@
           "description": "Interaktives Rätselposter zu Jakobs Reise — gestaltet für Grundschule & Mittelstufe (Altes Testament, 1. Buch Mose / Genesis (Kapitel 25–28)).",
           "biblical_ref": "1. Buch Mose / Genesis (Kapitel 25–28)"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 30,
@@ -2140,7 +2234,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2188,7 +2281,11 @@
           "description": "Illustriertes Kinderabenteuer zur Weihnachtsgeschichte — gestaltet für Grundschule (Weihnachten & Heilige, Lukas 1–2 • Matthäus 2).",
           "biblical_ref": "Lukas 1–2 • Matthäus 2"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 31,
@@ -2210,7 +2307,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2258,7 +2354,11 @@
           "description": "Jugend-Workshop zum Weihnachtsfasten — gestaltet für Jugend & Mittelstufe (Weihnachten & Heilige, 2. Mose 34,28 • Lukas 1–2 • Matthäus 1–2).",
           "biblical_ref": "2. Mose 34,28 • Lukas 1–2 • Matthäus 1–2"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 32,
@@ -2280,7 +2380,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2328,7 +2427,11 @@
           "description": "6 illustrierte Stationen zu Zeitgeschichte, Familie Jesu & Geschenken der Weisen — gestaltet für Grundschule (Weihnachten & Heilige, Lukas 2 • Matthäus 1–2).",
           "biblical_ref": "Lukas 2 • Matthäus 1–2"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 33,
@@ -2350,7 +2453,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2398,7 +2500,11 @@
           "description": "Historische & biblische Analyse (Stammbaum, Kataluma, Weise, Micha 5,1) — gestaltet für Jugend & Mittelstufe (Weihnachten & Heilige, Matthäus 1–2 • Lukas 1–3 • Micha 5,1).",
           "biblical_ref": "Matthäus 1–2 • Lukas 1–3 • Micha 5,1"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 34,
@@ -2416,7 +2522,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2464,7 +2569,11 @@
           "description": "15 Gute-Nacht-Geschichten + 15 Ausmalseiten (32 Seiten) — gestaltet für Kinder & Grundschule (Geschichten- & Malbücher, Evangelien & Koptisches Synaxarium — Leben Mariens).",
           "biblical_ref": "Evangelien & Koptisches Synaxarium — Leben Mariens"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 35,
@@ -2486,7 +2595,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2534,7 +2642,11 @@
           "description": "Biblisches Kreuzworträtsel über die Richter Israels — gestaltet für Grundschule & Mittelstufe (Altes Testament, Buch der Richter).",
           "biblical_ref": "Buch der Richter"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 36,
@@ -2556,7 +2668,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2604,7 +2715,11 @@
           "description": "Angewandtes Bibelstudium zum 1. Korintherbrief — gestaltet für Jugend & Mitarbeiter (Neues Testament, 1. Korintherbrief (Kapitel 1–16)).",
           "biblical_ref": "1. Korintherbrief (Kapitel 1–16)"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 37,
@@ -2626,7 +2741,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2674,7 +2788,11 @@
           "description": "Briefeingänge, Abfassungsorte & Schlüsselverse (Liebe, Kreuz, Frucht des Geistes) — gestaltet für Jugend & Mittelstufe (Neues Testament, 1. Korinther • 2. Korinther • Galater).",
           "biblical_ref": "1. Korinther • 2. Korinther • Galater"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 38,
@@ -2696,7 +2814,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "kids",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2744,7 +2861,11 @@
           "description": "Geheimnisse des Lobpreismonats: ‚Sieben und Vier‘, 4 Lobgesänge & Theotokien — gestaltet für Grundschule (Weihnachten & Heilige, Koptische Kiahk-Psalmodie).",
           "biblical_ref": "Koptische Kiahk-Psalmodie"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops"
+      ],
+      "stage_bucket": "primary"
     },
     {
       "index": 39,
@@ -2766,7 +2887,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2814,7 +2934,11 @@
           "description": "Liturgischer Aufbau, Psali, Lobsh, Doxologien, Hoos & alttestamentliche Vorbilder — gestaltet für Jugend & Mitarbeiter (Weihnachten & Heilige, Ex 3, 15, 16, 25 • Num 17 • Ps 136, 148–150 • Dan 3).",
           "biblical_ref": "Ex 3, 15, 16, 25 • Num 17 • Ps 136, 148–150 • Dan 3"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 40,
@@ -2836,7 +2960,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2884,7 +3007,11 @@
           "description": "86 Jahre parallele Königsgeschichte samt Regierungszeiten & Propheten — gestaltet für Jugend & Mittelstufe (Altes Testament, 1. Könige (Kapitel 11–22)).",
           "biblical_ref": "1. Könige (Kapitel 11–22)"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 41,
@@ -2906,7 +3033,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -2954,7 +3080,11 @@
           "description": "Koptisches Datum • Quelle (Bibel vs. Synaxarium) • Ort • Theologische Bedeutung — gestaltet für Jugend & Mitarbeiter (Weihnachten & Heilige, Lukas 1–2 • Matthäus 2 • Johannes 2, 19 • Apostelgeschichte 1–2 & Synaxarium).",
           "biblical_ref": "Lukas 1–2 • Matthäus 2 • Johannes 2, 19 • Apostelgeschichte 1–2 & Synaxarium"
         }
-      }
+      },
+      "stage_categories": [
+        "youth_workshops"
+      ],
+      "stage_bucket": "youth"
     },
     {
       "index": 42,
@@ -2976,7 +3106,6 @@
         "kids",
         "youth"
       ],
-      "default_edition": "youth",
       "translated_pricing_status": "pricing_pending",
       "meta": {
         "ar": {
@@ -3024,7 +3153,12 @@
           "description": "Interaktiver Workshop über den Propheten Daniel, die Drei Jünglinge und Glaubenstreue.",
           "biblical_ref": "Buch Daniel (Kapitel 1–6)"
         }
-      }
+      },
+      "stage_categories": [
+        "primary_workshops",
+        "youth_workshops"
+      ],
+      "stage_bucket": "all_ages"
     }
   ]
 }

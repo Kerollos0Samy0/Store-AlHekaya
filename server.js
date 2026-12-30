@@ -16,7 +16,6 @@ const WORKSHOPS_FILE = [
   path.join(DATA_DIR, 'workshops.json'),
   path.join(__dirname, 'public', 'data', 'workshops.json'),
 ].find((p) => fs.existsSync(p)) || path.join(DATA_DIR, 'workshops.json');
-const PRINTS_DIR = process.env.PRINTS_DIR || path.join(__dirname, 'prints');
 
 let memoryOrders = [];
 
@@ -33,9 +32,6 @@ try {
 
 app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
-if (fs.existsSync(PRINTS_DIR)) {
-  app.use('/prints', express.static(PRINTS_DIR));
-}
 
 function loadWorkshops() {
   const raw = fs.readFileSync(WORKSHOPS_FILE, 'utf-8');
@@ -67,35 +63,6 @@ function writeOrders(orders) {
   }
 }
 
-const LANG_FOLDERS = {
-  en: 'English',
-  it: 'Italiano',
-  fr: 'Francais',
-  de: 'Deutsch',
-};
-
-function findWorkshopPrintSamples(idx) {
-  const res = {};
-  if (!fs.existsSync(PRINTS_DIR)) return res;
-  const prefix = `${String(idx).padStart(2, '0')}_`;
-  for (const [lang, folder] of Object.entries(LANG_FOLDERS)) {
-    const langDir = path.join(PRINTS_DIR, folder);
-    if (!fs.existsSync(langDir)) continue;
-    const match = fs.readdirSync(langDir).find((d) => d.startsWith(prefix));
-    if (!match) continue;
-    const targetDir = path.join(langDir, match);
-    const files = fs.readdirSync(targetDir)
-      .filter((fn) => fn.toLowerCase().endsWith('.png'))
-      .sort()
-      .map((fn) => ({
-        name: fn,
-        url: `/prints/${encodeURIComponent(folder)}/${encodeURIComponent(match)}/${encodeURIComponent(fn)}`,
-      }));
-    res[lang] = files;
-  }
-  return res;
-}
-
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, service: 'alhekaya-store', port: PORT });
 });
@@ -103,15 +70,11 @@ app.get('/api/health', (req, res) => {
 app.get('/api/workshops', (req, res) => {
   try {
     const data = loadWorkshops();
-    const enriched = data.workshops.map((w) => ({
-      ...w,
-      print_files: findWorkshopPrintSamples(w.index),
-    }));
     res.json({
       brand: data.brand,
       total: data.total,
       pricing_catalog: data.pricing_catalog || null,
-      workshops: enriched,
+      workshops: data.workshops,
     });
   } catch (err) {
     res.status(500).json({ error: 'Failed to load workshop catalog', detail: err.message });

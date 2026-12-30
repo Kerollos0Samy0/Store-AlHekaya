@@ -559,9 +559,6 @@ function applyUiTranslations() {
   $('tFooterBrand').textContent = t.footerBrand;
   $('tFooterNote').textContent = t.footerNote;
   $('tPayCod').textContent = t.payCod;
-  $('tabOriginalBtn').textContent = t.tabOrig;
-  $('tComponentsHdr').textContent = t.compHdr;
-  $('tInternalHdr').textContent = t.intHdr;
   $('tCartTitle').textContent = t.cartTitle;
   $('tSubtotalLbl').textContent = t.subtotal;
   $('proceedCheckoutBtn').textContent = t.checkoutBtn;
@@ -717,8 +714,6 @@ function renderGrid() {
     const catSlug = CAT_MAP_BY_INDEX[w.index];
     const catLabel = t.cats[catSlug] || m.category;
     const thumb = `/assets/thumbnails/${w.thumbnail}`;
-    const hasPrint = Object.keys(w.print_files || {}).length > 0;
-    const printTag = hasPrint ? `<span class="w-print-tag">${escapeHtml(t.printReady)}</span>` : '';
     const v = getVariant(w.index);
     const pInfo = getPriceInfo(w, state.lang, v.size);
     const priceCls = pInfo.isQuote ? 'w-price quote-tag' : 'w-price';
@@ -727,7 +722,6 @@ function renderGrid() {
         <div class="w-thumb-box" onclick="openDetailModal(${w.index})">
           <img src="${thumb}" alt="${escapeHtml(m.title)}" loading="lazy" />
           <span class="w-index-tag">#${String(w.index).padStart(2, '0')}</span>
-          ${printTag}
         </div>
         <div class="w-body">
           <div class="w-meta-line">
@@ -748,25 +742,6 @@ function renderGrid() {
       </article>
     `;
   }).join('');
-}
-
-function formatInternalContent(icObj) {
-  if (!icObj) return '';
-  let html = '';
-  for (const [k, v] of Object.entries(icObj)) {
-    if (Array.isArray(v)) {
-      for (const item of v) {
-        if (typeof item === 'object' && item !== null) {
-          html += `<div class="internal-item"><strong>${escapeHtml(item.name || '')}</strong><ul>${(item.items || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul></div>`;
-        } else {
-          html += `<div class="internal-item">${escapeHtml(item)}</div>`;
-        }
-      }
-    } else if (typeof v === 'string') {
-      html += `<div class="internal-item">${escapeHtml(v)}</div>`;
-    }
-  }
-  return html;
 }
 
 function renderModalVariants(idx) {
@@ -824,53 +799,15 @@ window.openDetailModal = function (idx) {
   $('modalSubtitle').textContent = m.subtitle;
   $('modalFormat').textContent = m.format;
   $('modalDesc').textContent = m.description;
-  $('modalComponents').innerHTML = (m.components || []).map((c) => `<li>${escapeHtml(c)}</li>`).join('');
 
   renderModalVariants(idx);
 
-  const ic = w.internal_content[state.lang] || w.internal_content.en;
-  $('modalInternal').innerHTML = formatInternalContent(ic);
-
-  const pLang = state.lang === 'ar' ? 'en' : state.lang;
-  const pFiles = (w.print_files && (w.print_files[pLang] || w.print_files.en)) || [];
-  $('tabPrintsBtn').innerHTML = `${escapeHtml(t.tabPrints)} ${pFiles.length ? `(${pFiles.length})` : ''}`;
-  $('tabPrintsBtn').disabled = pFiles.length === 0;
-
-  if (state.activeMediaTab === 'prints' && pFiles.length > 0) {
-    renderPrintPreviewMedia(pFiles);
-  } else {
-    state.activeMediaTab = 'original';
-    $('tabOriginalBtn').classList.add('active');
-    $('tabPrintsBtn').classList.remove('active');
-    $('printThumbsStrip').hidden = true;
-    $('modalMainImg').src = `/assets/thumbnails/${w.thumbnail}`;
-  }
+  $('modalMainImg').src = `/assets/thumbnails/${w.thumbnail}`;
 
   $('modalAddToCartBtn').textContent = t.addToCart;
   $('modalAddToCartBtn').onclick = () => addToCart(w.index, $('modalAddToCartBtn'));
   $('detailModalBackdrop').hidden = false;
 };
-
-function renderPrintPreviewMedia(pFiles) {
-  state.activeMediaTab = 'prints';
-  $('tabOriginalBtn').classList.remove('active');
-  $('tabPrintsBtn').classList.add('active');
-  $('modalMainImg').src = pFiles[0].url;
-  const strip = $('printThumbsStrip');
-  strip.hidden = false;
-  strip.innerHTML = pFiles.map((f, i) => `
-    <button type="button" class="print-thumb-btn ${i === 0 ? 'active' : ''}" data-url="${escapeHtml(f.url)}">
-      ${escapeHtml(f.name.replace(/\.png$/i, ''))}
-    </button>
-  `).join('');
-  strip.querySelectorAll('.print-thumb-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      strip.querySelectorAll('.print-thumb-btn').forEach((x) => x.classList.remove('active'));
-      btn.classList.add('active');
-      $('modalMainImg').src = btn.dataset.url;
-    });
-  });
-}
 
 window.addToCart = function (idx, btnEl) {
   const w = state.workshops.find((x) => x.index === idx);
@@ -1116,18 +1053,6 @@ async function init() {
       $('detailModalBackdrop').hidden = true;
       state.activeModalId = null;
     }
-  });
-
-  $('tabOriginalBtn').addEventListener('click', () => {
-    state.activeMediaTab = 'original';
-    if (state.activeModalId !== null) openDetailModal(state.activeModalId);
-  });
-  $('tabPrintsBtn').addEventListener('click', () => {
-    const w = state.workshops.find((x) => x.index === state.activeModalId);
-    if (!w) return;
-    const pLang = state.lang === 'ar' ? 'en' : state.lang;
-    const pFiles = (w.print_files && (w.print_files[pLang] || w.print_files.en)) || [];
-    if (pFiles.length) renderPrintPreviewMedia(pFiles);
   });
 
   $('openCartBtn').addEventListener('click', () => {

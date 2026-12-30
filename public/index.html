@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الحكاية ومافيها</title>
-  <meta name="description" content="AlHekaya & More interactive 5-language store featuring 42 Coptic biblical workshops, print-ready cards, maps, stickers, and storybooks." />
+  <meta name="description" content="AlHekaya & More interactive 5-language store featuring 42 Coptic biblical workshops, interactive game boards, maps, and activity editions." />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -150,14 +150,9 @@
       <button type="button" class="modal-close" id="closeDetailBtn" aria-label="Close">×</button>
       <div class="detail-layout">
         <div class="detail-media">
-          <div class="media-tabs">
-            <button type="button" class="media-tab active" data-tab="original" id="tabOriginalBtn">التصميم الأصلي</button>
-            <button type="button" class="media-tab" data-tab="prints" id="tabPrintsBtn">نسخة الطباعة PNG <span id="printsCountTag"></span></button>
-          </div>
           <div class="media-stage" id="mediaStage">
             <img id="modalMainImg" src="" alt="" />
           </div>
-          <div class="print-thumbs-strip" id="printThumbsStrip" hidden></div>
         </div>
 
         <div class="detail-info">
@@ -177,16 +172,6 @@
           <div class="modal-variant-box" id="modalVariantSelectors"></div>
 
           <p id="modalDesc" class="detail-desc"></p>
-
-          <div class="detail-block">
-            <h3 id="tComponentsHdr">مكونات الورشة:</h3>
-            <ul id="modalComponents" class="components-list"></ul>
-          </div>
-
-          <div class="detail-block">
-            <h3 id="tInternalHdr">المحتوى الداخلي الكامل:</h3>
-            <div id="modalInternal" class="internal-scroll"></div>
-          </div>
 
           <div class="detail-cta-bar">
             <button type="button" class="primary-cta full-w" id="modalAddToCartBtn">+ أضف إلى السلة</button>

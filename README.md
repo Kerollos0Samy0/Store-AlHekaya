@@ -19,7 +19,7 @@ Multilingual e-commerce & quote catalog storefront for **42 Coptic Biblical & Li
 npm install
 npm start
 ```
-By default the server listens on port `8080` (configurable via `PORT`). Optionally point `PRINTS_DIR` to the extracted multi-language print-ready PNG root directory (or place/symlink it at `./prints`).
+By default the server listens on port `8080` (configurable via `PORT`).
 
 ## Deployment (Vercel)
 - Static frontend assets are served from `public/` (including `public/data/workshops.json` as an automatic CDN fallback).

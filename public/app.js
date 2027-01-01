@@ -534,7 +534,6 @@ function applyUiTranslations() {
 
   $('tBrandName').textContent = t.brandName;
   $('tBrandSub').textContent = t.brandSub;
-  $('tOrdersBtn').textContent = t.ordersBtn;
   $('tCartLabel').textContent = t.cartLabel;
   $('tHeroKicker').textContent = t.heroKicker;
   $('tHeroTitle').textContent = t.heroTitle;
@@ -1146,7 +1145,6 @@ async function init() {
     state.cart = [];
     saveCart();
     renderCart();
-    await fetchOrders();
   });
 
   $('copyWaBtn').addEventListener('click', () => {
@@ -1157,17 +1155,7 @@ async function init() {
     setTimeout(() => { $('copyWaBtn').textContent = t.copyWa; }, 1500);
   });
 
-  $('openOrdersBtn').addEventListener('click', async () => {
-    await fetchOrders();
-    $('ordersBackdrop').hidden = false;
-  });
-  $('closeOrdersBtn').addEventListener('click', () => { $('ordersBackdrop').hidden = true; });
-  $('ordersBackdrop').addEventListener('click', (e) => {
-    if (e.target === $('ordersBackdrop')) $('ordersBackdrop').hidden = true;
-  });
-
   updateCartBadge();
-  await fetchOrders();
   applyUiTranslations();
 }
 

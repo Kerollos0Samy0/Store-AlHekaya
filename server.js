@@ -2,7 +2,7 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { syncStoreOrderToCrm, fetchRecentStoreOrdersFromCrm } = require('./lib/crmSync');
+const { syncStoreOrderToCrm } = require('./lib/crmSync');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -82,15 +82,8 @@ app.get('/api/workshops', (req, res) => {
   }
 });
 
-app.get('/api/orders', async (req, res) => {
-  const localOrders = readOrders();
-  const crmOrders = await fetchRecentStoreOrdersFromCrm(50);
-  if (Array.isArray(crmOrders)) {
-    const seen = new Set(crmOrders.map((o) => o.orderId));
-    const merged = [...crmOrders, ...localOrders.filter((o) => !seen.has(o.orderId))];
-    return res.json({ orders: merged });
-  }
-  res.json({ orders: localOrders });
+app.get('/api/orders', (req, res) => {
+  res.status(403).json({ error: 'Public orders listing is disabled. Orders are managed privately inside AlHekaya CRM.' });
 });
 
 const PAPER_SIZE_META = {
@@ -209,17 +202,6 @@ app.post('/api/orders', async (req, res) => {
   }
 
   res.status(201).json({ order: { ...order, crmOrderId: crmSync.crmOrderId || null, sheetSynced: Boolean(crmSync.sheetSynced) }, crmSync });
-});
-
-app.delete('/api/orders/:orderId', (req, res) => {
-  const { orderId } = req.params;
-  const orders = readOrders();
-  const next = orders.filter((o) => o.orderId !== orderId);
-  if (next.length === orders.length) {
-    return res.status(404).json({ error: 'Order not found' });
-  }
-  writeOrders(next);
-  res.json({ ok: true });
 });
 
 if (require.main === module) {

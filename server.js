@@ -2,6 +2,7 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { syncStoreOrderToCrm, fetchRecentStoreOrdersFromCrm } = require('./lib/crmSync');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -81,8 +82,15 @@ app.get('/api/workshops', (req, res) => {
   }
 });
 
-app.get('/api/orders', (req, res) => {
-  res.json({ orders: readOrders() });
+app.get('/api/orders', async (req, res) => {
+  const localOrders = readOrders();
+  const crmOrders = await fetchRecentStoreOrdersFromCrm(50);
+  if (Array.isArray(crmOrders)) {
+    const seen = new Set(crmOrders.map((o) => o.orderId));
+    const merged = [...crmOrders, ...localOrders.filter((o) => !seen.has(o.orderId))];
+    return res.json({ orders: merged });
+  }
+  res.json({ orders: localOrders });
 });
 
 const PAPER_SIZE_META = {
@@ -120,7 +128,7 @@ const FIXED_KIT_LABEL = {
   de: 'Holz-Set / Buch',
 };
 
-app.post('/api/orders', (req, res) => {
+app.post('/api/orders', async (req, res) => {
   const { customerName, phone, governorate, paymentMethod, language, items, notes } = req.body || {};
   if (!customerName || !phone || !Array.isArray(items) || items.length === 0) {
     return res.status(400).json({ error: 'Customer name, phone, and at least one workshop item are required.' });
@@ -191,7 +199,16 @@ app.post('/api/orders', (req, res) => {
   const orders = readOrders();
   orders.unshift(order);
   writeOrders(orders);
-  res.status(201).json({ order });
+
+  let crmSync = { ok: false };
+  try {
+    crmSync = await syncStoreOrderToCrm(order, catalog);
+  } catch (err) {
+    console.error('Failed to sync store order to CRM:', err);
+    crmSync = { ok: false, error: err.message };
+  }
+
+  res.status(201).json({ order: { ...order, crmOrderId: crmSync.crmOrderId || null, sheetSynced: Boolean(crmSync.sheetSynced) }, crmSync });
 });
 
 app.delete('/api/orders/:orderId', (req, res) => {

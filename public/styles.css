@@ -966,10 +966,237 @@ html[dir="rtl"] .drawer-backdrop { justify-content: flex-start; }
   font-weight: 700;
 }
 
+/* Featured Attendance Card Configurator */
+.attendance-section {
+  max-width: 1320px;
+  margin: 0 auto 12px;
+  padding: 20px 24px 0;
+}
+.attendance-card-shell {
+  background: linear-gradient(135deg, #fffdf9 0%, #f6ecdb 100%);
+  border: 2px solid #dfc8a2;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.attendance-preview-pane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.att-preview-tabs {
+  display: inline-flex;
+  background: var(--bg-linen);
+  border: 1px solid var(--border-warm);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 4px;
+}
+.att-side-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+.att-side-btn.active {
+  background: var(--crimson);
+  color: #fff;
+}
+.att-canvas-wrap {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border-warm);
+  box-shadow: 0 8px 22px rgba(45, 25, 10, 0.12);
+}
+.att-card-svg {
+  display: block;
+  max-height: 360px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+.att-overlay-text {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  text-align: center;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8%;
+}
+.att-canvas-wrap[data-side="back"] .att-overlay-text {
+  display: none;
+}
+.att-canvas-wrap[data-circles="4"] .att-overlay-text {
+  padding-top: 9%;
+}
+.att-church-preview {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: #111;
+  line-height: 1.25;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.att-meeting-preview {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #2b1d12;
+  margin-top: 2px;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.att-dims-note {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  font-weight: 700;
+}
+.attendance-config-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.att-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--gold-soft);
+  color: #7c4a03;
+  border: 1px solid #e2bc78;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.att-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--crimson);
+}
+.att-desc {
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+}
+.att-field-lbl {
+  font-weight: 800;
+  font-size: 0.86rem;
+  color: var(--ink-primary);
+}
+.att-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.att-tier-btn {
+  border: 1.5px solid var(--border-warm);
+  background: #fff;
+  border-radius: 10px;
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: all 0.15s ease;
+}
+.att-tier-btn:hover { border-color: var(--gold); }
+.att-tier-btn.active {
+  border-color: var(--crimson);
+  background: #fef2f2;
+  box-shadow: 0 0 0 1px var(--crimson);
+}
+.att-tier-btn .tier-c { font-weight: 900; font-size: 0.9rem; color: var(--ink-primary); }
+.att-tier-btn .tier-d { font-size: 0.7rem; color: var(--ink-muted); font-weight: 700; }
+.att-tier-btn .tier-p { font-weight: 900; font-size: 0.82rem; color: var(--crimson); }
+.att-qty-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.att-qty-wrap input, .attendance-config-pane input[type="text"], .attendance-config-pane select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+.att-qty-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.att-preset-btn {
+  flex: 1;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-linen);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--ink-secondary);
+  font-family: inherit;
+}
+.att-preset-btn.active {
+  background: var(--crimson);
+  color: #fff;
+  border-color: var(--crimson);
+}
+.att-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-warm);
+}
+.att-total-box {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  margin-inline-end: auto;
+}
+.att-total-box strong {
+  font-size: 1.3rem;
+  color: var(--crimson);
+  font-weight: 900;
+}
+
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; text-align: center; }
   .hero-lead { margin-inline: auto; }
   .hero-cta-row, .hero-metrics { justify-content: center; }
-  .detail-layout { grid-template-columns: 1fr; }
+  .detail-layout, .attendance-card-shell { grid-template-columns: 1fr; }
+  .att-tier-grid { grid-template-columns: repeat(2, 1fr); }
   .form-row-2, .pay-options, .modal-size-grid { grid-template-columns: 1fr; }
 }

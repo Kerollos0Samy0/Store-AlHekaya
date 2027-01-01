@@ -425,17 +425,194 @@ const I18N = {
   }
 };
 
+const ATTENDANCE_TIERS = [
+  { circles: 4,  dims: '7×10 سم',   dimsEn: '7×10 cm',   price: 3 },
+  { circles: 8,  dims: '7×12 سم',   dimsEn: '7×12 cm',   price: 5 },
+  { circles: 12, dims: '7×15 سم',   dimsEn: '7×15 cm',   price: 7 },
+  { circles: 15, dims: '7×15 سم',   dimsEn: '7×15 cm',   price: 8 },
+  { circles: 20, dims: '7×18.5 سم', dimsEn: '7×18.5 cm', price: 10 },
+];
+
+const STAMP_TIERS = {
+  wood: { price: 100, ar: 'ختم خشب حفر ليزر (باسم الاجتماع)', en: 'Custom Laser Wood Stamp' },
+  logo: { price: 300, ar: 'ختم مخصص باللوجو (4 سم)', en: 'Custom Logo Stamp (4 cm)' },
+};
+
+const ATT_I18N = {
+  ar: {
+    heroBtn: 'كارت الحضور المخصص',
+    badge: '★ المنتج الأكثر طلباً للكنائس',
+    title: 'كارت الحضور المخصص (+ الختم)',
+    desc: 'صمّم كارت الحضور باسم الكنيسة والاجتماع، اختار عدد الدوائر (من 4 إلى 20 حضور) مع إمكانية إضافة الختم الخشب الخاص بالاجتماع.',
+    frontBtn: 'الوجه الأمامي',
+    backBtn: 'الوجه الخلفي',
+    lblCircles: 'اختر عدد الدوائر والمقاس:',
+    lblChurch: 'اسم الكنيسة',
+    phChurch: 'مثال: كنيسة السيدة العذراء...',
+    lblMeeting: 'اسم الاجتماع / الخدمة',
+    phMeeting: 'مثال: اجتماع ابتدائي / شباب...',
+    lblQty: 'عدد الكروت المطلوب',
+    lblStamp: 'إضافة الختم (اختياري)',
+    optNone: 'بدون ختم حالياً',
+    optWood: '+ ختم خشب باسم الاجتماع (100 ج.م)',
+    optLogo: '+ ختم مخصص باللوجو 4 سم (300 ج.م)',
+    totalLbl: 'الإجمالي:',
+    addBtn: 'أضف الكارت للسلة',
+    addedBtn: '✓ تم الإضافة للسلة',
+    designerBtn: 'أداة تجهيز الكارت للطباعة (PDF / PNG)',
+    circleWord: 'دوائر',
+    dimsPrefix: 'المقاس الفعلي:',
+    printNote: 'طباعة وش وضهر',
+    needChurch: 'من فضلك اكتب اسم الكنيسة أو الاجتماع.',
+  },
+  en: {
+    heroBtn: 'Custom Attendance Card',
+    badge: '★ Most Popular for Churches',
+    title: 'Custom Attendance Card (+ Stamp)',
+    desc: 'Personalize attendance cards with your church & group name, choose 4 to 20 circles, and optionally add a matching wooden stamp.',
+    frontBtn: 'Front Side',
+    backBtn: 'Back Side',
+    lblCircles: 'Choose Circles Count & Size:',
+    lblChurch: 'Church Name',
+    phChurch: 'e.g. St. Mary Coptic Church...',
+    lblMeeting: 'Meeting / Group Name',
+    phMeeting: 'e.g. Primary / Youth...',
+    lblQty: 'Cards Quantity',
+    lblStamp: 'Add Custom Stamp (Optional)',
+    optNone: 'No Stamp',
+    optWood: '+ Custom Laser Wood Stamp',
+    optLogo: '+ Custom Logo Stamp (4 cm)',
+    totalLbl: 'Total:',
+    addBtn: 'Add Card to Cart',
+    addedBtn: '✓ Added to Cart',
+    designerBtn: 'Open Print Customizer (PDF / PNG)',
+    circleWord: 'Circles',
+    dimsPrefix: 'Print Size:',
+    printNote: 'Double-Sided',
+    needChurch: 'Please enter church or meeting name.',
+  },
+  it: {
+    heroBtn: 'Tessera Presenze',
+    badge: '★ Più Richiesto dalle Chiese',
+    title: 'Tessera Presenze Personalizzata (+ Timbro)',
+    desc: 'Personalizza la tessera con il nome della chiesa e del gruppo (da 4 a 20 timbri) e aggiungi un timbro in legno.',
+    frontBtn: 'Fronte',
+    backBtn: 'Retro',
+    lblCircles: 'Scegli Numero di Cerchi:',
+    lblChurch: 'Nome della Chiesa',
+    phChurch: 'Es. Chiesa di Santa Maria...',
+    lblMeeting: 'Gruppo / Incontro',
+    phMeeting: 'Es. Catechismo / Giovani...',
+    lblQty: 'Quantità Tessere',
+    lblStamp: 'Aggiungi Timbro (Opzionale)',
+    optNone: 'Senza Timbro',
+    optWood: '+ Timbro in Legno Laser',
+    optLogo: '+ Timbro Logo (4 cm)',
+    totalLbl: 'Totale:',
+    addBtn: 'Aggiungi al Carrello',
+    addedBtn: '✓ Aggiunto',
+    designerBtn: 'Apri Strumento Stampa (PDF / PNG)',
+    circleWord: 'Cerchi',
+    dimsPrefix: 'Formato:',
+    printNote: 'Fronte / Retro',
+    needChurch: 'Inserisci il nome della chiesa o del gruppo.',
+  },
+  fr: {
+    heroBtn: 'Carte de Présence',
+    badge: '★ Produit Phare des Églises',
+    title: 'Carte de Présence Personnalisée (+ Tampon)',
+    desc: 'Personnalisez avec le nom de votre église et groupe (4 à 20 cercles) avec option de tampon en bois gravé.',
+    frontBtn: 'Recto',
+    backBtn: 'Verso',
+    lblCircles: 'Nombre de Cercles & Format :',
+    lblChurch: 'Nom de l’Église',
+    phChurch: 'Ex. Église Sainte-Marie...',
+    lblMeeting: 'Nom du Groupe',
+    phMeeting: 'Ex. Catéchisme / Jeunes...',
+    lblQty: 'Quantité de Cartes',
+    lblStamp: 'Ajouter un Tampon (Optionnel)',
+    optNone: 'Sans Tampon',
+    optWood: '+ Tampon Bois Gravé Laser',
+    optLogo: '+ Tampon Logo (4 cm)',
+    totalLbl: 'Total :',
+    addBtn: 'Ajouter au Panier',
+    addedBtn: '✓ Ajouté',
+    designerBtn: 'Outil d’Impression (PDF / PNG)',
+    circleWord: 'Cercles',
+    dimsPrefix: 'Format :',
+    printNote: 'Recto / Verso',
+    needChurch: 'Veuillez saisir le nom de l’église ou du groupe.',
+  },
+  de: {
+    heroBtn: 'Anwesenheitskarte',
+    badge: '★ Beliebtestes Gemeinde-Produkt',
+    title: 'Individuelle Anwesenheitskarte (+ Stempel)',
+    desc: 'Personalisiert mit Gemeinde- & Gruppennamen (4 bis 20 Stempelfelder) sowie optionalem Holzstempel.',
+    frontBtn: 'Vorderseite',
+    backBtn: 'Rückseite',
+    lblCircles: 'Anzahl Kreise & Format:',
+    lblChurch: 'Gemeinde / Kirche',
+    phChurch: 'z.B. St. Maria Gemeinde...',
+    lblMeeting: 'Gruppe / Treffen',
+    phMeeting: 'z.B. Kinder / Jugend...',
+    lblQty: 'Anzahl Karten',
+    lblStamp: 'Stempel hinzufügen (Optional)',
+    optNone: 'Ohne Stempel',
+    optWood: '+ Laser-Holzstempel',
+    optLogo: '+ Logo-Stempel (4 cm)',
+    totalLbl: 'Gesamt:',
+    addBtn: 'In den Warenkorb',
+    addedBtn: '✓ Hinzugefügt',
+    designerBtn: 'Druck-Designer öffnen (PDF / PNG)',
+    circleWord: 'Felder',
+    dimsPrefix: 'Format:',
+    printNote: 'Beidseitig',
+    needChurch: 'Bitte Gemeinde- oder Gruppennamen eingeben.',
+  },
+};
+
+function cartItemKey(c) {
+  if (c.kind === 'attendance_card') {
+    return `card::${c.circles}::${c.churchName || ''}::${c.meetingName || ''}`;
+  }
+  if (c.kind === 'stamp') {
+    return `stamp::${c.stampType || 'wood'}::${c.churchName || ''}::${c.meetingName || ''}`;
+  }
+  return `ws::${Number(c.index)}::${c.size || 'A3'}`;
+}
+
 function normalizeCart(rawCart) {
   if (!Array.isArray(rawCart)) return [];
   const byKey = new Map();
   for (const c of rawCart) {
-    const index = Number(c.index);
-    const size = c.size || 'A3';
+    if (!c) continue;
     const qty = Math.max(1, Number(c.qty) || 1);
-    const key = `${index}::${size}`;
+    let normalized;
+    if (c.kind === 'attendance_card') {
+      normalized = {
+        kind: 'attendance_card',
+        circles: Number(c.circles) || 12,
+        churchName: String(c.churchName || ''),
+        meetingName: String(c.meetingName || ''),
+        qty,
+      };
+    } else if (c.kind === 'stamp') {
+      normalized = {
+        kind: 'stamp',
+        stampType: c.stampType === 'logo' ? 'logo' : 'wood',
+        churchName: String(c.churchName || ''),
+        meetingName: String(c.meetingName || ''),
+        qty,
+      };
+    } else {
+      const index = Number(c.index);
+      if (!Number.isFinite(index)) continue;
+      normalized = { index, size: c.size || 'A3', qty };
+    }
+    const key = cartItemKey(normalized);
     const prev = byKey.get(key);
     if (prev) prev.qty += qty;
-    else byKey.set(key, { index, size, qty });
+    else byKey.set(key, normalized);
   }
   return Array.from(byKey.values());
 }
@@ -451,6 +628,14 @@ const state = {
   cart: normalizeCart(JSON.parse(localStorage.getItem('alhekaya_cart_v1') || '[]')),
   activeModalId: null,
   activeMediaTab: 'original',
+  attCard: {
+    circles: 12,
+    side: 'front',
+    church: '',
+    meeting: '',
+    qty: 50,
+    stamp: 'none',
+  },
 };
 
 const $ = (id) => document.getElementById(id);
@@ -572,16 +757,100 @@ function applyUiTranslations() {
   $('copyWaBtn').textContent = t.copyWa;
   $('closeSuccessBtn').textContent = t.backStore;
 
+  const at = ATT_I18N[state.lang] || ATT_I18N.ar;
+  $('heroAttendanceBtn').textContent = at.heroBtn;
+  $('attBadge').textContent = at.badge;
+  $('attTitle').textContent = at.title;
+  $('attDesc').textContent = at.desc;
+  $('attSideFrontBtn').textContent = at.frontBtn;
+  $('attSideBackBtn').textContent = at.backBtn;
+  $('attLblCircles').textContent = at.lblCircles;
+  $('attLblChurch').textContent = at.lblChurch;
+  $('attChurchInput').placeholder = at.phChurch;
+  $('attLblMeeting').textContent = at.lblMeeting;
+  $('attMeetingInput').placeholder = at.phMeeting;
+  $('attLblQty').textContent = at.lblQty;
+  $('attLblStamp').textContent = at.lblStamp;
+  $('attOptNoStamp').textContent = at.optNone;
+  $('attOptWoodStamp').textContent = at.optWood;
+  $('attOptLogoStamp').textContent = at.optLogo;
+  $('attTotalLbl').textContent = at.totalLbl;
+  $('attAddToCartBtn').textContent = at.addBtn;
+  $('attDesignerLink').textContent = at.designerBtn;
+
   document.querySelectorAll('.lang-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.lang === state.lang);
   });
 
+  renderAttendanceSection();
   renderSizeGuideStrip();
   renderCategoryTabs();
   renderGrid();
   renderCart();
   if (state.activeModalId !== null) openDetailModal(state.activeModalId);
 }
+
+function renderAttendanceSection() {
+  const t = I18N[state.lang];
+  const at = ATT_I18N[state.lang] || ATT_I18N.ar;
+  const isAr = state.lang === 'ar';
+  const ac = state.attCard;
+  const tier = ATTENDANCE_TIERS.find((x) => x.circles === ac.circles) || ATTENDANCE_TIERS[2];
+
+  const tierGrid = $('attTierGrid');
+  if (tierGrid) {
+    tierGrid.innerHTML = ATTENDANCE_TIERS.map((tr) => {
+      const active = tr.circles === ac.circles ? 'active' : '';
+      const dims = isAr ? tr.dims : tr.dimsEn;
+      const pTxt = isAr ? `${tr.price} ${escapeHtml(t.egp)}` : escapeHtml(t.quotePill);
+      return `
+        <button type="button" class="att-tier-btn ${active}" onclick="selectAttendanceCircles(${tr.circles})">
+          <span class="tier-c">${tr.circles} ${escapeHtml(at.circleWord)}</span>
+          <span class="tier-d">${escapeHtml(dims)}</span>
+          <span class="tier-p">${pTxt}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  const wrap = $('attCanvasWrap');
+  if (wrap) {
+    wrap.dataset.circles = String(ac.circles);
+    wrap.dataset.side = ac.side;
+  }
+  const img = $('attCardImg');
+  if (img) img.src = `/assets/cards/card-${ac.circles}-${ac.side}.svg`;
+
+  $('attSideFrontBtn')?.classList.toggle('active', ac.side === 'front');
+  $('attSideBackBtn')?.classList.toggle('active', ac.side === 'back');
+
+  const chText = ac.church.trim() || (isAr ? 'كنيسة .......' : at.phChurch.replace('...', ''));
+  const mtText = ac.meeting.trim() || (isAr ? 'اجتماع .......' : at.phMeeting.replace('...', ''));
+  if ($('attChurchPreview')) $('attChurchPreview').textContent = chText;
+  if ($('attMeetingPreview')) $('attMeetingPreview').textContent = mtText;
+  if ($('attDimsNote')) {
+    $('attDimsNote').textContent = `${at.dimsPrefix} ${isAr ? tier.dims : tier.dimsEn} — ${at.printNote}`;
+  }
+
+  const stampCost = ac.stamp !== 'none' && STAMP_TIERS[ac.stamp] ? STAMP_TIERS[ac.stamp].price : 0;
+  const total = tier.price * (Math.max(1, Number(ac.qty) || 1)) + stampCost;
+  if ($('attTotalPrice')) {
+    $('attTotalPrice').textContent = isAr ? `${total} ${t.egp}` : t.quotePill;
+  }
+  if ($('attDesignerLink')) {
+    const q = new URLSearchParams({
+      circles: String(ac.circles),
+      church: ac.church || '',
+      meeting: ac.meeting || '',
+    });
+    $('attDesignerLink').href = `/card-designer.html?${q.toString()}`;
+  }
+}
+
+window.selectAttendanceCircles = function (c) {
+  state.attCard.circles = c;
+  renderAttendanceSection();
+};
 
 function renderCategoryTabs() {
   const t = I18N[state.lang];
@@ -814,15 +1083,69 @@ window.addToCart = function (idx, btnEl) {
 };
 
 window.changeQty = function (idx, size, delta) {
-  const item = state.cart.find((c) => c.index === idx && c.size === size);
+  const item = state.cart.find((c) => !c.kind && c.index === idx && c.size === size);
   if (!item) return;
   item.qty += delta;
   if (item.qty <= 0) {
-    state.cart = state.cart.filter((c) => !(c.index === idx && c.size === size));
+    state.cart = state.cart.filter((c) => !(!c.kind && c.index === idx && c.size === size));
   }
   saveCart();
   renderCart();
 };
+
+window.changeCartPosQty = function (pos, delta) {
+  const item = state.cart[pos];
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    state.cart.splice(pos, 1);
+  }
+  saveCart();
+  renderCart();
+};
+
+function getCartItemDisplay(ci, lang) {
+  const t = I18N[lang] || I18N.ar;
+  const at = ATT_I18N[lang] || ATT_I18N.ar;
+  const isQuote = lang !== 'ar';
+  if (ci.kind === 'attendance_card') {
+    const tier = ATTENDANCE_TIERS.find((x) => x.circles === Number(ci.circles)) || ATTENDANCE_TIERS[2];
+    const title = lang === 'ar' ? `كارت حضور - ${tier.circles} دايرة (${tier.dims})` : `Attendance Card — ${tier.circles} ${at.circleWord}`;
+    const varLabel = [ci.churchName, ci.meetingName].filter(Boolean).join(' • ') || (lang === 'ar' ? tier.dims : tier.dimsEn);
+    const unitPrice = isQuote ? 0 : tier.price;
+    return {
+      title,
+      varLabel,
+      unitPrice,
+      isQuote,
+      thumb: `/assets/cards/card-${tier.circles}-front.svg`,
+    };
+  }
+  if (ci.kind === 'stamp') {
+    const st = STAMP_TIERS[ci.stampType] || STAMP_TIERS.wood;
+    const title = lang === 'ar' ? st.ar : st.en;
+    const varLabel = [ci.churchName, ci.meetingName].filter(Boolean).join(' • ') || 'STD';
+    const unitPrice = isQuote ? 0 : st.price;
+    return {
+      title,
+      varLabel,
+      unitPrice,
+      isQuote,
+      thumb: `/assets/cards/attendance-card-thumb.png`,
+    };
+  }
+  const w = state.workshops.find((x) => x.index === ci.index);
+  if (!w) return null;
+  const m = w.meta[lang] || w.meta.en;
+  const pInfo = getPriceInfo(w, lang, ci.size);
+  return {
+    title: m.title,
+    varLabel: formatVariantSummary(w, lang, ci.size),
+    unitPrice: pInfo.price,
+    isQuote: pInfo.isQuote,
+    thumb: `/assets/thumbnails/${w.thumbnail}`,
+  };
+}
 
 function renderCart() {
   const t = I18N[state.lang];
@@ -836,28 +1159,25 @@ function renderCart() {
   }
   $('proceedCheckoutBtn').disabled = false;
   let subtotal = 0;
-  body.innerHTML = state.cart.map((ci) => {
-    const w = state.workshops.find((x) => x.index === ci.index);
-    if (!w) return '';
-    const m = w.meta[state.lang] || w.meta.en;
-    const pInfo = getPriceInfo(w, state.lang, ci.size);
-    const line = pInfo.price * ci.qty;
+  body.innerHTML = state.cart.map((ci, pos) => {
+    const info = getCartItemDisplay(ci, state.lang);
+    if (!info) return '';
+    const line = info.unitPrice * ci.qty;
     subtotal += line;
-    const varLabel = formatVariantSummary(w, state.lang, ci.size);
-    const priceLine = pInfo.isQuote
+    const priceLine = info.isQuote
       ? `${escapeHtml(t.quotePill)} × ${ci.qty}`
-      : `${pInfo.price} ${escapeHtml(t.egp)} × ${ci.qty} = ${line} ${escapeHtml(t.egp)}`;
+      : `${info.unitPrice} ${escapeHtml(t.egp)} × ${ci.qty} = ${line} ${escapeHtml(t.egp)}`;
     return `
       <div class="cart-row">
-        <img src="/assets/thumbnails/${w.thumbnail}" alt="${escapeHtml(m.title)}" />
+        <img src="${info.thumb}" alt="${escapeHtml(info.title)}" />
         <div class="cart-row-info">
-          <div class="cart-row-title">${escapeHtml(m.title)}</div>
-          <div class="cart-row-variant">${escapeHtml(varLabel)}</div>
+          <div class="cart-row-title">${escapeHtml(info.title)}</div>
+          <div class="cart-row-variant">${escapeHtml(info.varLabel)}</div>
           <div class="cart-row-price">${priceLine}</div>
           <div class="qty-bar">
-            <button type="button" class="qty-btn" onclick="changeQty(${w.index}, '${escapeHtml(ci.size)}', -1)">−</button>
+            <button type="button" class="qty-btn" onclick="changeCartPosQty(${pos}, -1)">−</button>
             <span>${ci.qty}</span>
-            <button type="button" class="qty-btn" onclick="changeQty(${w.index}, '${escapeHtml(ci.size)}', 1)">+</button>
+            <button type="button" class="qty-btn" onclick="changeCartPosQty(${pos}, 1)">+</button>
           </div>
         </div>
       </div>
@@ -882,6 +1202,23 @@ function createLocalFallbackOrder(payload) {
   const wMap = new Map(state.workshops.map((w) => [w.index, w]));
   let totalEgp = 0;
   const cleanItems = (payload.items || []).map((it) => {
+    if (it.kind === 'attendance_card' || it.kind === 'stamp') {
+      const info = getCartItemDisplay(it, lang);
+      const qty = Math.max(1, parseInt(it.qty, 10) || 1);
+      const unitPrice = isQuote ? 0 : (info ? info.unitPrice : 0);
+      const lineTotal = unitPrice * qty;
+      totalEgp += lineTotal;
+      return {
+        kind: it.kind,
+        title: info ? info.title : 'Attendance Card',
+        size: it.kind === 'stamp' ? 'STAMP' : `${it.circles}C`,
+        variantLabel: info ? info.varLabel : '',
+        isQuote,
+        qty,
+        unitPrice,
+        lineTotal,
+      };
+    }
     const w = wMap.get(Number(it.index));
     const qty = Math.max(1, parseInt(it.qty, 10) || 1);
     const isPaper = w && w.pricing_mode === 'paper_tiers';
@@ -953,6 +1290,76 @@ async function init() {
     });
   });
 
+  // Attendance Card configurator listeners
+  $('attSideFrontBtn').addEventListener('click', () => {
+    state.attCard.side = 'front';
+    renderAttendanceSection();
+  });
+  $('attSideBackBtn').addEventListener('click', () => {
+    state.attCard.side = 'back';
+    renderAttendanceSection();
+  });
+  $('attChurchInput').addEventListener('input', (e) => {
+    state.attCard.church = e.target.value;
+    renderAttendanceSection();
+  });
+  $('attMeetingInput').addEventListener('input', (e) => {
+    state.attCard.meeting = e.target.value;
+    renderAttendanceSection();
+  });
+  $('attQtyInput').addEventListener('input', (e) => {
+    state.attCard.qty = Math.max(1, parseInt(e.target.value, 10) || 1);
+    document.querySelectorAll('.att-preset-btn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.qty) === state.attCard.qty);
+    });
+    renderAttendanceSection();
+  });
+  document.querySelectorAll('.att-preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const q = Number(btn.dataset.qty) || 50;
+      state.attCard.qty = q;
+      $('attQtyInput').value = q;
+      document.querySelectorAll('.att-preset-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.qty) === q);
+      });
+      renderAttendanceSection();
+    });
+  });
+  $('attStampSelect').addEventListener('change', (e) => {
+    state.attCard.stamp = e.target.value;
+    renderAttendanceSection();
+  });
+  $('attAddToCartBtn').addEventListener('click', () => {
+    const at = ATT_I18N[state.lang] || ATT_I18N.ar;
+    const ac = state.attCard;
+    const ch = ac.church.trim();
+    const mt = ac.meeting.trim();
+    const qty = Math.max(1, parseInt(ac.qty, 10) || 1);
+
+    const cardItem = {
+      kind: 'attendance_card',
+      circles: ac.circles,
+      churchName: ch,
+      meetingName: mt,
+      qty,
+    };
+    state.cart = normalizeCart([...state.cart, cardItem]);
+    if (ac.stamp === 'wood' || ac.stamp === 'logo') {
+      state.cart = normalizeCart([...state.cart, {
+        kind: 'stamp',
+        stampType: ac.stamp,
+        churchName: ch,
+        meetingName: mt,
+        qty: 1,
+      }]);
+    }
+    saveCart();
+    renderCart();
+    const btn = $('attAddToCartBtn');
+    btn.textContent = at.addedBtn;
+    setTimeout(() => { btn.textContent = (ATT_I18N[state.lang] || ATT_I18N.ar).addBtn; }, 1200);
+  });
+
   $('searchInput').addEventListener('input', (e) => {
     state.search = e.target.value;
     renderGrid();
@@ -1000,14 +1407,11 @@ async function init() {
     $('orderSuccessView').hidden = true;
     let total = 0;
     const lines = state.cart.map((ci) => {
-      const w = state.workshops.find((x) => x.index === ci.index);
-      if (!w) return '';
-      const m = w.meta[state.lang] || w.meta.en;
-      const pInfo = getPriceInfo(w, state.lang, ci.size);
-      total += pInfo.price * ci.qty;
-      const varLabel = formatVariantSummary(w, state.lang, ci.size);
-      const amt = pInfo.isQuote ? escapeHtml(t.quotePill) : `${pInfo.price * ci.qty} ${escapeHtml(t.egp)}`;
-      return `<div>• ${escapeHtml(m.title)} (${escapeHtml(varLabel)}) × ${ci.qty} — <strong>${amt}</strong></div>`;
+      const info = getCartItemDisplay(ci, state.lang);
+      if (!info) return '';
+      total += info.unitPrice * ci.qty;
+      const amt = info.isQuote ? escapeHtml(t.quotePill) : `${info.unitPrice * ci.qty} ${escapeHtml(t.egp)}`;
+      return `<div>• ${escapeHtml(info.title)} (${escapeHtml(info.varLabel)}) × ${ci.qty} — <strong>${amt}</strong></div>`;
     });
     const depAmt = Math.round(total * 50) / 100;
     const remAmt = Math.round((total - depAmt) * 100) / 100;
@@ -1025,9 +1429,11 @@ async function init() {
     e.preventDefault();
     const t = I18N[state.lang];
     const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value || 'Instapay';
+    const cardChurch = state.cart.find((c) => c.churchName)?.churchName || state.attCard.church || '';
     const payload = {
       customerName: $('custName').value,
       phone: $('custPhone').value,
+      church: cardChurch,
       governorate: $('custGov').value,
       paymentMethod: payMethod,
       notes: $('custNotes').value,
@@ -1069,6 +1475,7 @@ async function init() {
       `AlHekaya & More Order #${o.orderId} (${o.language.toUpperCase()})`,
       `Name: ${o.customerName}`,
       `Phone: ${o.phone}`,
+      o.church ? `Church: ${o.church}` : '',
       `Location: ${o.governorate}`,
       `Payment: ${o.paymentMethod}`,
       `Items:`,

@@ -121,10 +121,23 @@ const FIXED_KIT_LABEL = {
   de: 'Holz-Set / Buch',
 };
 
+const ATTENDANCE_CARD_TIERS = {
+  4: { price: 3, dims: '7×10 سم', ar: 'كارت حضور - 4 دواير (7×10 سم)', en: 'Attendance Card — 4 Circles (7×10 cm)' },
+  8: { price: 5, dims: '7×12 سم', ar: 'كارت حضور - 8 دواير (7×12 سم)', en: 'Attendance Card — 8 Circles (7×12 cm)' },
+  12: { price: 7, dims: '7×15 سم', ar: 'كارت حضور - 12 دايرة (7×15 سم)', en: 'Attendance Card — 12 Circles (7×15 cm)' },
+  15: { price: 8, dims: '7×15 سم', ar: 'كارت حضور - 15 دايرة (7×15 سم)', en: 'Attendance Card — 15 Circles (7×15 cm)' },
+  20: { price: 10, dims: '7×18.5 سم', ar: 'كارت حضور - 20 دايرة (7×18.5 سم)', en: 'Attendance Card — 20 Circles (7×18.5 cm)' },
+};
+
+const STAMP_TIERS = {
+  wood: { price: 100, ar: 'ختم خشب حفر ليزر (باسم الاجتماع)', en: 'Custom Laser Wood Stamp' },
+  logo: { price: 300, ar: 'ختم مخصص باللوجو (4 سم)', en: 'Custom Logo Stamp (4 cm)' },
+};
+
 app.post('/api/orders', async (req, res) => {
-  const { customerName, phone, governorate, paymentMethod, language, items, notes } = req.body || {};
+  const { customerName, phone, governorate, church, paymentMethod, language, items, notes } = req.body || {};
   if (!customerName || !phone || !Array.isArray(items) || items.length === 0) {
-    return res.status(400).json({ error: 'Customer name, phone, and at least one workshop item are required.' });
+    return res.status(400).json({ error: 'Customer name, phone, and at least one item are required.' });
   }
   const lang = ['ar', 'en', 'it', 'fr', 'de'].includes(language) ? language : 'ar';
   const isTranslatedQuote = lang !== 'ar';
@@ -134,6 +147,55 @@ app.post('/api/orders', async (req, res) => {
   const cleanItems = [];
   let totalEgp = 0;
   for (const it of items) {
+    if (it.kind === 'attendance_card') {
+      const circles = Number(it.circles);
+      const tier = ATTENDANCE_CARD_TIERS[circles];
+      if (!tier) continue;
+      const qty = Math.max(1, Math.min(5000, parseInt(it.qty, 10) || 1));
+      const unitPrice = isTranslatedQuote ? 0 : tier.price;
+      const churchName = String(it.churchName || church || '').trim().slice(0, 120);
+      const meetingName = String(it.meetingName || '').trim().slice(0, 120);
+      totalEgp += unitPrice * qty;
+      cleanItems.push({
+        kind: 'attendance_card',
+        circles,
+        title: lang === 'ar' ? tier.ar : tier.en,
+        size: `${circles}C`,
+        variantLabel: [churchName, meetingName].filter(Boolean).join(' • ') || tier.dims,
+        churchName,
+        meetingName,
+        isQuote: isTranslatedQuote,
+        qty,
+        unitPrice,
+        lineTotal: unitPrice * qty,
+      });
+      continue;
+    }
+
+    if (it.kind === 'stamp') {
+      const stampType = STAMP_TIERS[it.stampType] ? it.stampType : 'wood';
+      const st = STAMP_TIERS[stampType];
+      const qty = Math.max(1, Math.min(100, parseInt(it.qty, 10) || 1));
+      const unitPrice = isTranslatedQuote ? 0 : st.price;
+      const churchName = String(it.churchName || church || '').trim().slice(0, 120);
+      const meetingName = String(it.meetingName || '').trim().slice(0, 120);
+      totalEgp += unitPrice * qty;
+      cleanItems.push({
+        kind: 'stamp',
+        stampType,
+        title: lang === 'ar' ? st.ar : st.en,
+        size: 'STAMP',
+        variantLabel: [churchName, meetingName].filter(Boolean).join(' • ') || 'STD',
+        churchName,
+        meetingName,
+        isQuote: isTranslatedQuote,
+        qty,
+        unitPrice,
+        lineTotal: unitPrice * qty,
+      });
+      continue;
+    }
+
     const w = priceMap.get(Number(it.index));
     if (!w) continue;
     const qty = Math.max(1, Math.min(100, parseInt(it.qty, 10) || 1));
@@ -176,6 +238,7 @@ app.post('/api/orders', async (req, res) => {
     createdAt: new Date().toISOString(),
     customerName: String(customerName).trim().slice(0, 120),
     phone: String(phone).trim().slice(0, 40),
+    church: String(church || '').trim().slice(0, 120),
     governorate: String(governorate || 'Cairo / Giza').trim().slice(0, 80),
     paymentMethod: String(paymentMethod || 'Instapay').trim().slice(0, 60),
     language: lang,

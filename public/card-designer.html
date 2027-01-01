@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أداة تصميم وتجهيز كارت الحضور للطباعة — الحكاية ومافيها</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf7f0;
+      --card: #ffffff;
+      --linen: #f3eadc;
+      --crimson: #7a1c1c;
+      --gold: #b87e1e;
+      --ink: #22160f;
+      --muted: #5c4a3e;
+      --border: #e4d7c5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    .topbar {
+      background: rgba(251, 247, 240, 0.96);
+      border-bottom: 1.5px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar h1 { font-size: 1.2rem; color: var(--crimson); font-weight: 900; }
+    .back-link {
+      text-decoration: none;
+      background: var(--linen);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+    }
+    .workspace {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(45, 25, 10, 0.06);
+    }
+    .panel label { font-size: 0.86rem; font-weight: 800; color: var(--muted); display: block; margin-bottom: 4px; }
+    .panel input, .panel select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .tier-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .tier-pill {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+    .tier-pill.active {
+      background: #fef2f2;
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-primary:hover { background: #5f1313; }
+    .btn-secondary { background: var(--linen); color: var(--ink); border: 1px solid var(--border); }
+    .preview-stage {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+    }
+    .cards-duo {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .card-frame {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-frame span { font-weight: 800; font-size: 0.85rem; color: var(--muted); }
+    .card-visual {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 26px rgba(34, 22, 15, 0.14);
+      overflow: hidden;
+    }
+    .card-visual img { display: block; height: 420px; width: auto; }
+    .card-visual[data-circles="4"] img { height: 290px; }
+    .card-text-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .c-church { font-weight: 900; color: #111; line-height: 1.2; max-width: 92%; }
+    .c-meeting { font-weight: 700; color: #222; line-height: 1.25; margin-top: 2px; max-width: 92%; }
+    .info-bar {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #7c2d12;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Print sheet (hidden on screen, rendered cleanly when printing / saving PDF) */
+    #printSheetArea { display: none; }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { margin: 8mm; }
+      body { background: #fff !important; }
+      .topbar, .workspace { display: none !important; }
+      #printSheetArea { display: block !important; }
+      .print-page {
+        page-break-after: always;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .print-page:last-child { page-break-after: auto; }
+      .print-page-title {
+        font-size: 9pt;
+        color: #555;
+        margin-bottom: 4mm;
+      }
+      .print-grid {
+        display: grid;
+        gap: 3mm;
+      }
+      .print-cell {
+        position: relative;
+        outline: 0.25mm dashed #888;
+        overflow: hidden;
+      }
+      .print-cell img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .print-cell-text {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>أداة تصميم وتجهيز كارت الحضور للطباعة — الحكاية ومافيها</h1>
+    <a href="/" class="back-link">← العودة للمتجر</a>
+  </header>
+
+  <main class="workspace">
+    <section class="panel">
+      <div>
+        <label>1. اختر عدد الدوائر والمقاس الحقيقي:</label>
+        <div class="tier-pills" id="tierPills"></div>
+      </div>
+
+      <div>
+        <label for="inChurch">2. اسم الكنيسة:</label>
+        <input type="text" id="inChurch" placeholder="مثال: كنيسة السيدة العذراء مريم" />
+      </div>
+
+      <div>
+        <label for="inMeeting">3. اسم الاجتماع / الخدمة:</label>
+        <input type="text" id="inMeeting" placeholder="مثال: اجتماع المرحلة الابتدائية" />
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <label for="inChurchSize">حجم خط الكنيسة:</label>
+          <input type="range" id="inChurchSize" min="12" max="28" value="19" />
+        </div>
+        <div>
+          <label for="inTopOffset">المسافة من أعلى (%):</label>
+          <input type="range" id="inTopOffset" min="3" max="18" value="8" />
+        </div>
+      </div>
+
+      <div>
+        <label for="inSheetSize">4. مقاس فرخ الطباعة (PDF):</label>
+        <select id="inSheetSize">
+          <option value="A4">فرخ A4 (21 × 29.7 سم)</option>
+          <option value="A3" selected>فرخ A3 (29.7 × 42 سم — للمطبعة)</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btnPrintPdf">
+        🖨️ طباعة / حفظ PDF فرخ كامل (وش وضهر)
+      </button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="btn btn-secondary" id="btnDlFront">⬇️ أمامي PNG 300 DPI</button>
+        <button type="button" class="btn btn-secondary" id="btnDlBack">⬇️ خلفي PNG 300 DPI</button>
+      </div>
+    </section>
+
+    <section class="preview-stage">
+      <div class="info-bar" id="sheetFitInfo"></div>
+      <div class="cards-duo">
+        <div class="card-frame">
+          <span>الوجه الأمامي (Front)</span>
+          <div class="card-visual" id="frontVisual" data-circles="12">
+            <img id="frontImg" src="/assets/cards/card-12-front.svg" alt="الوجه الأمامي" />
+            <div class="card-text-layer" id="frontTextLayer">
+              <div class="c-church" id="outChurch">كنيسة .................</div>
+              <div class="c-meeting" id="outMeeting">اجتماع .................</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-frame">
+          <span>الوجه الخلفي (Back)</span>
+          <div class="card-visual" id="backVisual" data-circles="12">
+            <img id="backImg" src="/assets/cards/card-12-back.svg" alt="الوجه الخلفي" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="printSheetArea"></div>
+
+  <script>
+    const SPECS = {
+      4:  { wMm: 100, hMm: 70,  backWMm: 70, backHMm: 100, label: '4 دواير (10×7 سم)' },
+      8:  { wMm: 70,  hMm: 120, backWMm: 70, backHMm: 120, label: '8 دواير (7×12 سم)' },
+      12: { wMm: 70,  hMm: 150, backWMm: 70, backHMm: 150, label: '12 دايرة (7×15 سم)' },
+      15: { wMm: 70,  hMm: 150, backWMm: 70, backHMm: 150, label: '15 دايرة (7×15 سم)' },
+      20: { wMm: 70,  hMm: 185, backWMm: 70, backHMm: 185, label: '20 دايرة (7×18.5 سم)' },
+    };
+    const SHEETS = {
+      A4: { wMm: 194, hMm: 280 },
+      A3: { wMm: 280, hMm: 400 },
+    };
+
+    const params = new URLSearchParams(location.search);
+    const state = {
+      circles: SPECS[Number(params.get('circles'))] ? Number(params.get('circles')) : 12,
+      church: params.get('church') || '',
+      meeting: params.get('meeting') || '',
+      fontSize: 19,
+      topPct: 8,
+      sheet: 'A3',
+    };
+
+    const $ = (id) => document.getElementById(id);
+    $('inChurch').value = state.church;
+    $('inMeeting').value = state.meeting;
+
+    function computeGridLayout() {
+      const sp = SPECS[state.circles];
+      const sh = SHEETS[state.sheet];
+      const gap = 3;
+      const cols = Math.max(1, Math.floor((sh.wMm + gap) / (sp.wMm + gap)));
+      const rows = Math.max(1, Math.floor((sh.hMm + gap) / (sp.hMm + gap)));
+      return { cols, rows, perSheet: cols * rows, sp };
+    }
+
+    function render() {
+      const pills = $('tierPills');
+      pills.innerHTML = Object.entries(SPECS).map(([c, info]) => {
+        const act = Number(c) === state.circles ? 'active' : '';
+        return `<button type="button" class="tier-pill ${act}" onclick="setCircles(${c})">${info.label}</button>`;
+      }).join('');
+
+      $('frontVisual').dataset.circles = String(state.circles);
+      $('backVisual').dataset.circles = String(state.circles);
+      $('frontImg').src = `/assets/cards/card-${state.circles}-front.svg`;
+      $('backImg').src = `/assets/cards/card-${state.circles}-back.svg`;
+
+      const chTxt = state.church.trim() || 'كنيسة .................';
+      const mtTxt = state.meeting.trim() || 'اجتماع .................';
+      $('outChurch').textContent = chTxt;
+      $('outMeeting').textContent = mtTxt;
+      $('outChurch').style.fontSize = `${state.fontSize}px`;
+      $('outMeeting').style.fontSize = `${Math.round(state.fontSize * 0.78)}px`;
+      $('frontTextLayer').style.paddingTop = `${state.topPct}%`;
+
+      const lay = computeGridLayout();
+      $('sheetFitInfo').textContent = `مقاس الكارت الحقيقي: ${lay.sp.wMm / 10} × ${lay.sp.hMm / 10} سم | فرخ ${state.sheet} بيشيل ${lay.perSheet} كارت (${lay.cols} × ${lay.rows}) بالمقاس الحقيقي للطباعة + علامات القص`;
+    }
+
+    window.setCircles = (c) => { state.circles = Number(c); render(); };
+
+    $('inChurch').addEventListener('input', (e) => { state.church = e.target.value; render(); });
+    $('inMeeting').addEventListener('input', (e) => { state.meeting = e.target.value; render(); });
+    $('inChurchSize').addEventListener('input', (e) => { state.fontSize = Number(e.target.value); render(); });
+    $('inTopOffset').addEventListener('input', (e) => { state.topPct = Number(e.target.value); render(); });
+    $('inSheetSize').addEventListener('change', (e) => { state.sheet = e.target.value; render(); });
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    $('btnPrintPdf').addEventListener('click', () => {
+      const lay = computeGridLayout();
+      const chTxt = esc(state.church.trim() || 'كنيسة .................');
+      const mtTxt = esc(state.meeting.trim() || 'اجتماع .................');
+
+      const styleEl = document.getElementById('dynPageSize') || document.createElement('style');
+      styleEl.id = 'dynPageSize';
+      styleEl.textContent = `@media print { @page { size: ${state.sheet} portrait; margin: 8mm; } }`;
+      document.head.appendChild(styleEl);
+
+      const frontCells = Array.from({ length: lay.perSheet }, () => `
+        <div class="print-cell" style="width:${lay.sp.wMm}mm;height:${lay.sp.hMm}mm;">
+          <img src="/assets/cards/card-${state.circles}-front.svg" />
+          <div class="print-cell-text" style="padding-top:${state.topPct}%;">
+            <div style="font-weight:900;font-size:${Math.round(state.fontSize * 0.72)}pt;color:#111;line-height:1.2;">${chTxt}</div>
+            <div style="font-weight:700;font-size:${Math.round(state.fontSize * 0.56)}pt;color:#222;line-height:1.25;">${mtTxt}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const backCells = Array.from({ length: lay.perSheet }, () => `
+        <div class="print-cell" style="width:${lay.sp.wMm}mm;height:${lay.sp.hMm}mm;">
+          <img src="/assets/cards/card-${state.circles}-back.svg" style="${state.circles === 4 ? 'transform:rotate(90deg) scale(1.42);' : ''}" />
+        </div>
+      `).join('');
+
+      $('printSheetArea').innerHTML = `
+        <div class="print-page">
+          <div class="print-page-title">الوجه الأمامي (${state.sheet} — ${lay.perSheet} كارت ${lay.sp.wMm/10}×${lay.sp.hMm/10} سم)</div>
+          <div class="print-grid" style="grid-template-columns:repeat(${lay.cols}, ${lay.sp.wMm}mm);">${frontCells}</div>
+        </div>
+        <div class="print-page">
+          <div class="print-page-title">الوجه الخلفي (${state.sheet} — للطباعة وش وضهر)</div>
+          <div class="print-grid" style="grid-template-columns:repeat(${lay.cols}, ${lay.sp.wMm}mm);">${backCells}</div>
+        </div>
+      `;
+      setTimeout(() => window.print(), 180);
+    });
+
+    async function downloadCardPng(side) {
+      const sp = SPECS[state.circles];
+      const wMm = side === 'front' ? sp.wMm : sp.backWMm;
+      const hMm = side === 'front' ? sp.hMm : sp.backHMm;
+      const dpi = 300;
+      const pxW = Math.round((wMm / 25.4) * dpi);
+      const pxH = Math.round((hMm / 25.4) * dpi);
+
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.src = `/assets/cards/card-${state.circles}-${side}.svg`;
+      await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = pxW;
+      canvas.height = pxH;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, pxW, pxH);
+      ctx.drawImage(img, 0, 0, pxW, pxH);
+
+      if (side === 'front') {
+        await document.fonts.ready;
+        const chTxt = state.church.trim() || 'كنيسة .................';
+        const mtTxt = state.meeting.trim() || 'اجتماع .................';
+        const scaleRatio = pxH / (state.circles === 4 ? 290 : 420);
+        const fChurch = Math.round(state.fontSize * scaleRatio);
+        const fMeet = Math.round(state.fontSize * 0.78 * scaleRatio);
+        const yStart = Math.round(pxH * (state.topPct / 100));
+
+        ctx.fillStyle = '#111111';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.direction = 'rtl';
+        ctx.font = `900 ${fChurch}px Cairo, sans-serif`;
+        ctx.fillText(chTxt, pxW / 2, yStart);
+        ctx.fillStyle = '#222222';
+        ctx.font = `700 ${fMeet}px Cairo, sans-serif`;
+        ctx.fillText(mtTxt, pxW / 2, yStart + Math.round(fChurch * 1.25));
+      }
+
+      const a = document.createElement('a');
+      a.download = `كارت_حضور_${state.circles}_${side}_300dpi.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }
+
+    $('btnDlFront').addEventListener('click', () => downloadCardPng('front'));
+    $('btnDlBack').addEventListener('click', () => downloadCardPng('back'));
+
+    render();
+  </script>
+</body>
+</html>

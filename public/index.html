@@ -58,6 +58,7 @@
           </p>
           <div class="hero-cta-row">
             <a href="#catalog" class="primary-cta" id="tHeroCta">تصفح جميع الورش (42)</a>
+            <a href="#attendance-card" class="secondary-cta" id="heroAttendanceBtn">كارت الحضور المخصص</a>
             <button type="button" class="secondary-cta" id="heroBestsellerBtn">عرض الأكثر مبيعاً</button>
           </div>
           <dl class="hero-metrics" id="heroMetrics">
@@ -81,6 +82,78 @@
             <img src="/assets/thumbnails/w04.jpg" alt="" class="stack-card stack-back-left" loading="eager" />
             <img src="/assets/thumbnails/w02.jpg" alt="" class="stack-card stack-back-right" loading="eager" />
             <img src="/assets/thumbnails/w01.jpg" alt="" class="stack-card stack-front" loading="eager" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Attendance Card Section -->
+    <section class="attendance-section" id="attendance-card">
+      <div class="attendance-card-shell">
+        <div class="attendance-preview-pane">
+          <div class="att-preview-tabs">
+            <button type="button" class="att-side-btn active" id="attSideFrontBtn">الوجه الأمامي</button>
+            <button type="button" class="att-side-btn" id="attSideBackBtn">الوجه الخلفي</button>
+          </div>
+          <div class="att-canvas-wrap" id="attCanvasWrap" data-circles="12" data-side="front">
+            <img id="attCardImg" src="/assets/cards/card-12-front.svg" alt="كارت الحضور" class="att-card-svg" />
+            <div class="att-overlay-text" id="attOverlayText">
+              <div class="att-church-preview" id="attChurchPreview">كنيسة .................</div>
+              <div class="att-meeting-preview" id="attMeetingPreview">اجتماع .................</div>
+            </div>
+          </div>
+          <div class="att-dims-note" id="attDimsNote">المقاس الفعلي: 7 × 15 سم — طباعة وش وضهر</div>
+        </div>
+
+        <div class="attendance-config-pane">
+          <div class="att-badge" id="attBadge">★ المنتج الأكثر طلباً للكنائس</div>
+          <h2 class="att-title" id="attTitle">كارت الحضور المخصص (+ الختم)</h2>
+          <p class="att-desc" id="attDesc">صمّم كارت الحضور باسم الكنيسة والاجتماع، اختار عدد الدوائر (من 4 إلى 20 حضور) مع إمكانية إضافة الختم الخشب الخاص بالاجتماع.</p>
+
+          <div class="att-field-lbl" id="attLblCircles">اختر عدد الدوائر والمقاس:</div>
+          <div class="att-tier-grid" id="attTierGrid"></div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="attChurchInput" id="attLblChurch">اسم الكنيسة</label>
+              <input type="text" id="attChurchInput" placeholder="مثال: كنيسة السيدة العذراء..." />
+            </div>
+            <div class="form-group">
+              <label for="attMeetingInput" id="attLblMeeting">اسم الاجتماع / الخدمة</label>
+              <input type="text" id="attMeetingInput" placeholder="مثال: اجتماع ابتدائي / شباب..." />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="attQtyInput" id="attLblQty">عدد الكروت المطلوب</label>
+              <div class="att-qty-wrap">
+                <input type="number" id="attQtyInput" min="1" max="5000" value="50" />
+                <div class="att-qty-presets">
+                  <button type="button" class="att-preset-btn" data-qty="25">25</button>
+                  <button type="button" class="att-preset-btn active" data-qty="50">50</button>
+                  <button type="button" class="att-preset-btn" data-qty="100">100</button>
+                  <button type="button" class="att-preset-btn" data-qty="200">200</button>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="attStampSelect" id="attLblStamp">إضافة الختم (اختياري)</label>
+              <select id="attStampSelect" class="age-select">
+                <option value="none" id="attOptNoStamp">بدون ختم حالياً</option>
+                <option value="wood" id="attOptWoodStamp">+ ختم خشب باسم الاجتماع (100 ج.م)</option>
+                <option value="logo" id="attOptLogoStamp">+ ختم مخصص باللوجو 4 سم (300 ج.م)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="att-actions-bar">
+            <div class="att-total-box">
+              <span id="attTotalLbl">الإجمالي:</span>
+              <strong id="attTotalPrice">350 ج.م</strong>
+            </div>
+            <button type="button" class="primary-cta" id="attAddToCartBtn">أضف الكارت للسلة</button>
+            <a href="/card-designer.html" class="secondary-cta" id="attDesignerLink" target="_blank" rel="noopener">أداة تجهيز الكارت للطباعة (PDF / PNG)</a>
           </div>
         </div>
       </div>

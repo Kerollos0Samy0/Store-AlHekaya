@@ -571,7 +571,6 @@ function applyUiTranslations() {
   $('tOrderDoneTitle').textContent = state.lang === 'ar' ? t.orderDone : t.quoteDone;
   $('copyWaBtn').textContent = t.copyWa;
   $('closeSuccessBtn').textContent = t.backStore;
-  $('tOrdersTitle').textContent = t.ordersTitle;
 
   document.querySelectorAll('.lang-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.lang === state.lang);
@@ -926,62 +925,6 @@ function createLocalFallbackOrder(payload) {
   existing.unshift(order);
   localStorage.setItem(STATIC_ORDERS_KEY, JSON.stringify(existing));
   return order;
-}
-
-async function fetchOrders() {
-  try {
-    let orders = [];
-    if (!state.staticFallback) {
-      try {
-        const r = await fetch('/api/orders');
-        if (r.ok) {
-          const data = await r.json();
-          orders = data.orders || [];
-        } else {
-          state.staticFallback = true;
-          orders = readLocalOrders();
-        }
-      } catch {
-        state.staticFallback = true;
-        orders = readLocalOrders();
-      }
-    } else {
-      orders = readLocalOrders();
-    }
-    $('ordersCountBadge').textContent = orders.length;
-    const list = $('ordersLedgerList');
-    const t = I18N[state.lang];
-    if (orders.length === 0) {
-      list.innerHTML = `<p style="color:var(--ink-muted);text-align:center;">${escapeHtml(t.noOrders)}</p>`;
-    } else {
-      list.innerHTML = orders.map((o) => {
-        const totalBadge = o.isQuote ? escapeHtml(t.quotePill) : `${o.totalEgp} ${escapeHtml(t.egp)}`;
-        const depVal = o.depositEgp != null ? o.depositEgp : (Math.round((o.totalEgp || 0) * 50) / 100);
-        const depLine = !o.isQuote && depVal > 0
-          ? `<div style="color:#92400e;font-weight:700;margin-top:3px;">${escapeHtml(t.depositLbl)} ${depVal} ${escapeHtml(t.egp)}</div>`
-          : '';
-        return `
-          <div class="order-ledger-card">
-            <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--crimson);">
-              <span>#${escapeHtml(o.orderId)} — ${escapeHtml(o.customerName)}</span>
-              <span>${totalBadge}</span>
-            </div>
-            <div style="color:var(--ink-secondary);margin-top:4px;">${escapeHtml(o.governorate)} • ${escapeHtml(o.paymentMethod)} • ${escapeHtml(o.phone)}</div>
-            ${depLine}
-            <ul style="padding-inline-start:18px;margin-top:6px;">
-              ${(o.items || []).map((it) => {
-                const vTxt = it.variantLabel ? ` [${escapeHtml(it.variantLabel)}]` : '';
-                const pTxt = it.isQuote ? escapeHtml(t.quotePill) : `${it.lineTotal} EGP`;
-                return `<li>${escapeHtml(it.title)}${vTxt} × ${it.qty} (${pTxt})</li>`;
-              }).join('')}
-            </ul>
-          </div>
-        `;
-      }).join('');
-    }
-  } catch (e) {
-    console.error(e);
-  }
 }
 
 async function loadCatalogData() {

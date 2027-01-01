@@ -454,8 +454,13 @@ const ATT_I18N = {
     phMeeting: 'مثال: اجتماع ابتدائي / شباب...',
     lblQty: 'عدد الكروت المطلوب',
     lblStamp: 'الختم المخصص (أساسي مع الكارت)',
+    lblStampQty: 'عدد الأختام',
     lblStampName: 'اسم الختم (النص المحفور)',
     phStampName: 'مثال: أسرة القديسين / كنيسة العذراء...',
+    modeHint: 'نظام أسماء الأختام:',
+    modeSame: 'نفس الاسم لكل الأختام',
+    modeDiff: 'أسماء مختلفة لكل ختم',
+    stampItemLbl: 'اسم الختم #',
     optNone: 'بدون ختم (لدي ختم مسبقاً)',
     optWood: 'ختم خشب حفر ليزر — أساسي (100 ج.م)',
     optLogo: 'ختم مخصص باللوجو 4 سم (300 ج.م)',
@@ -464,6 +469,7 @@ const ATT_I18N = {
     stampDimsNote: 'ختم خشب حفر ليزر — جاهز للاستخدام على كارت الحضور',
     totalLbl: 'الإجمالي:',
     addBtn: 'أضف الكارت والختم للسلة',
+    addMultiBtn: 'أضف الكارت والأختام للسلة',
     addOnlyBtn: 'أضف الكارت للسلة',
     addedBtn: '✓ تم الإضافة للسلة',
     designerBtn: 'أداة تجهيز الكارت للطباعة (PDF / PNG)',
@@ -487,8 +493,13 @@ const ATT_I18N = {
     phMeeting: 'e.g. Primary / Youth...',
     lblQty: 'Cards Quantity',
     lblStamp: 'Custom Stamp (Included Essential)',
+    lblStampQty: 'Stamps Qty',
     lblStampName: 'Stamp Name (Engraved Text)',
     phStampName: 'e.g. St. Mark Youth / St. Mary...',
+    modeHint: 'Stamp Names Mode:',
+    modeSame: 'Same Name for All',
+    modeDiff: 'Different Names per Stamp',
+    stampItemLbl: 'Stamp #',
     optNone: 'Cards Only (Already have a stamp)',
     optWood: 'Laser Wood Stamp — Primary',
     optLogo: 'Custom Logo Stamp (4 cm)',
@@ -497,6 +508,7 @@ const ATT_I18N = {
     stampDimsNote: 'Laser-engraved wooden stamp — matched to attendance circles',
     totalLbl: 'Total:',
     addBtn: 'Add Card & Stamp to Cart',
+    addMultiBtn: 'Add Card & Stamps to Cart',
     addOnlyBtn: 'Add Card to Cart',
     addedBtn: '✓ Added to Cart',
     designerBtn: 'Open Print Customizer (PDF / PNG)',
@@ -520,8 +532,13 @@ const ATT_I18N = {
     phMeeting: 'Es. Catechismo / Giovani...',
     lblQty: 'Quantità Tessere',
     lblStamp: 'Timbro Personalizzato (Principale)',
+    lblStampQty: 'Qtà Timbri',
     lblStampName: 'Testo sul Timbro',
     phStampName: 'Es. Gruppo San Marco...',
+    modeHint: 'Nomi dei Timbri:',
+    modeSame: 'Stesso Nome per Tutti',
+    modeDiff: 'Nomi Diversi',
+    stampItemLbl: 'Timbro #',
     optNone: 'Solo Tessere (Ho già un timbro)',
     optWood: 'Timbro in Legno Laser — Principale',
     optLogo: 'Timbro Logo (4 cm)',
@@ -530,6 +547,7 @@ const ATT_I18N = {
     stampDimsNote: 'Timbro in legno inciso al laser per le presenze',
     totalLbl: 'Totale:',
     addBtn: 'Aggiungi Tessera e Timbro',
+    addMultiBtn: 'Aggiungi Tessera e Timbri',
     addOnlyBtn: 'Aggiungi al Carrello',
     addedBtn: '✓ Aggiunto',
     designerBtn: 'Apri Strumento Stampa (PDF / PNG)',
@@ -553,8 +571,13 @@ const ATT_I18N = {
     phMeeting: 'Ex. Catéchisme / Jeunes...',
     lblQty: 'Quantité de Cartes',
     lblStamp: 'Tampon Personnalisé (Essentiel)',
+    lblStampQty: 'Qté Tampons',
     lblStampName: 'Nom / Texte du Tampon',
     phStampName: 'Ex. Jeunes Saint-Marc...',
+    modeHint: 'Noms des Tampons :',
+    modeSame: 'Même Nom pour Tous',
+    modeDiff: 'Noms Différents',
+    stampItemLbl: 'Tampon #',
     optNone: 'Cartes seules (J’ai déjà un tampon)',
     optWood: 'Tampon Bois Gravé — Principal',
     optLogo: 'Tampon Logo (4 cm)',
@@ -563,6 +586,7 @@ const ATT_I18N = {
     stampDimsNote: 'Tampon en bois gravé au laser pour cartes de présence',
     totalLbl: 'Total :',
     addBtn: 'Ajouter Carte & Tampon',
+    addMultiBtn: 'Ajouter Carte & Tampons',
     addOnlyBtn: 'Ajouter au Panier',
     addedBtn: '✓ Ajouté',
     designerBtn: 'Outil d’Impression (PDF / PNG)',
@@ -586,8 +610,13 @@ const ATT_I18N = {
     phMeeting: 'z.B. Kinder / Jugend...',
     lblQty: 'Anzahl Karten',
     lblStamp: 'Individueller Stempel (Standard)',
+    lblStampQty: 'Anzahl Stempel',
     lblStampName: 'Stempel-Text (Gravur)',
     phStampName: 'z.B. St. Markus Jugend...',
+    modeHint: 'Stempel-Namen:',
+    modeSame: 'Gleicher Name für alle',
+    modeDiff: 'Unterschiedliche Namen',
+    stampItemLbl: 'Stempel #',
     optNone: 'Nur Karten (Stempel vorhanden)',
     optWood: 'Laser-Holzstempel — Standard',
     optLogo: 'Logo-Stempel (4 cm)',
@@ -596,6 +625,7 @@ const ATT_I18N = {
     stampDimsNote: 'Lasergravierter Holzstempel passend zur Anwesenheitskarte',
     totalLbl: 'Gesamt:',
     addBtn: 'Karte & Stempel in den Warenkorb',
+    addMultiBtn: 'Karte & Stempel in den Warenkorb',
     addOnlyBtn: 'In den Warenkorb',
     addedBtn: '✓ Hinzugefügt',
     designerBtn: 'Druck-Designer öffnen (PDF / PNG)',
@@ -670,6 +700,10 @@ const state = {
     church: '',
     meeting: '',
     stampName: '',
+    stampQty: 1,
+    stampNameMode: 'same',
+    stampNames: [''],
+    activeStampIdx: 0,
     qty: 50,
     stamp: 'wood',
   },
@@ -809,8 +843,12 @@ function applyUiTranslations() {
   $('attMeetingInput').placeholder = at.phMeeting;
   $('attLblQty').textContent = at.lblQty;
   $('attLblStamp').textContent = at.lblStamp;
+  $('attLblStampQty').textContent = at.lblStampQty;
   $('attLblStampName').textContent = at.lblStampName;
   $('attStampNameInput').placeholder = at.phStampName;
+  $('attStampModeHint').textContent = at.modeHint;
+  $('attStampModeSameBtn').textContent = at.modeSame;
+  $('attStampModeDiffBtn').textContent = at.modeDiff;
   $('attOptNoStamp').textContent = at.optNone;
   $('attOptWoodStamp').textContent = at.optWood;
   $('attOptLogoStamp').textContent = at.optLogo;
@@ -827,6 +865,102 @@ function applyUiTranslations() {
   renderGrid();
   renderCart();
   if (state.activeModalId !== null) openDetailModal(state.activeModalId);
+}
+
+function getEffectiveStampPreviewText() {
+  const at = ATT_I18N[state.lang] || ATT_I18N.ar;
+  const isAr = state.lang === 'ar';
+  const ac = state.attCard;
+  const fallback = ac.meeting.trim() || ac.church.trim() || (isAr ? 'اسم الختم .......' : at.phStampName.replace('...', ''));
+  if (ac.stampQty > 1 && ac.stampNameMode === 'different') {
+    const filled = ac.stampNames.slice(0, ac.stampQty).map((s) => s.trim()).filter(Boolean);
+    const activeVal = (ac.stampNames[ac.activeStampIdx] || '').trim();
+    return {
+      sealText: activeVal || filled[0] || fallback,
+      miniText: filled.length > 0 ? filled.join(' • ') : fallback,
+    };
+  }
+  const single = ac.stampName.trim() || fallback;
+  return { sealText: single, miniText: single };
+}
+
+function updateStampPreviewVisuals() {
+  const t = I18N[state.lang];
+  const at = ATT_I18N[state.lang] || ATT_I18N.ar;
+  const isAr = state.lang === 'ar';
+  const ac = state.attCard;
+  const hasStamp = ac.stamp === 'wood' || ac.stamp === 'logo';
+  const stampQty = hasStamp ? Math.max(1, Math.min(50, parseInt(ac.stampQty, 10) || 1)) : 0;
+  const { sealText, miniText } = getEffectiveStampPreviewText();
+
+  if ($('attStampTextBig')) {
+    $('attStampTextBig').textContent = hasStamp ? sealText : at.stampMiniNone;
+  }
+  if ($('attStampSealBadge')) {
+    $('attStampSealBadge').style.opacity = hasStamp ? '1' : '0.35';
+  }
+  if ($('attStampMiniCard')) {
+    $('attStampMiniCard').classList.toggle('is-none', !hasStamp);
+    const stTier = hasStamp ? STAMP_TIERS[ac.stamp] : null;
+    if ($('attStampMiniKicker')) {
+      $('attStampMiniKicker').textContent = hasStamp
+        ? (stampQty > 1 ? `${at.stampMiniKicker} × ${stampQty}` : at.stampMiniKicker)
+        : at.stampMiniNone;
+    }
+    if ($('attStampNamePreviewMini')) {
+      $('attStampNamePreviewMini').textContent = hasStamp ? miniText : at.optNone;
+    }
+    if ($('attStampMiniPrice')) {
+      $('attStampMiniPrice').textContent = stTier
+        ? (isAr ? `${stTier.price * stampQty} ${t.egp}` : t.quotePill)
+        : '—';
+    }
+  }
+}
+
+function renderStampDiffGridIfNeeded(hasStamp, stampQty, showDiffInputs) {
+  const grid = $('attStampDiffGrid');
+  if (!grid) return;
+  const ac = state.attCard;
+  const at = ATT_I18N[state.lang] || ATT_I18N.ar;
+
+  grid.hidden = !showDiffInputs;
+  if (!showDiffInputs) return;
+
+  while (ac.stampNames.length < stampQty) ac.stampNames.push('');
+  if (!ac.stampNames[0] && ac.stampName.trim()) {
+    ac.stampNames[0] = ac.stampName.trim();
+  }
+
+  if (grid.dataset.renderedQty === String(stampQty) && grid.dataset.renderedLang === state.lang) {
+    return;
+  }
+
+  grid.dataset.renderedQty = String(stampQty);
+  grid.dataset.renderedLang = state.lang;
+  grid.innerHTML = Array.from({ length: stampQty }, (_, i) => `
+    <div class="att-stamp-diff-item">
+      <label for="attStampDiff_${i}">${escapeHtml(at.stampItemLbl)}${i + 1}</label>
+      <input type="text" id="attStampDiff_${i}" data-sidx="${i}" value="${escapeHtml(ac.stampNames[i] || '')}" placeholder="${escapeHtml(at.phStampName)}" />
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('input[data-sidx]').forEach((inp) => {
+    inp.addEventListener('focus', () => {
+      state.attCard.activeStampIdx = Number(inp.dataset.sidx) || 0;
+      updateStampPreviewVisuals();
+    });
+    inp.addEventListener('input', (e) => {
+      const idx = Number(inp.dataset.sidx) || 0;
+      state.attCard.stampNames[idx] = e.target.value;
+      state.attCard.activeStampIdx = idx;
+      if (idx === 0) {
+        state.attCard.stampName = e.target.value;
+        if ($('attStampNameInput')) $('attStampNameInput').value = e.target.value;
+      }
+      updateStampPreviewVisuals();
+    });
+  });
 }
 
 function renderAttendanceSection() {
@@ -875,36 +1009,38 @@ function renderAttendanceSection() {
   if ($('attMeetingPreview')) $('attMeetingPreview').textContent = mtText;
 
   const hasStamp = ac.stamp === 'wood' || ac.stamp === 'logo';
-  const fallbackStampText = ac.meeting.trim() || ac.church.trim() || (isAr ? 'اسم الختم .......' : at.phStampName.replace('...', ''));
-  const stPreviewText = ac.stampName.trim() || fallbackStampText;
-  if ($('attStampTextBig')) {
-    $('attStampTextBig').textContent = hasStamp ? stPreviewText : at.stampMiniNone;
-  }
-  if ($('attStampSealBadge')) {
-    $('attStampSealBadge').style.opacity = hasStamp ? '1' : '0.35';
-  }
-  if ($('attStampNameInput')) {
-    $('attStampNameInput').disabled = !hasStamp;
-  }
+  const stampQty = Math.max(1, Math.min(50, parseInt(ac.stampQty, 10) || 1));
+  ac.stampQty = stampQty;
+  const showMulti = hasStamp && stampQty > 1;
+  const showDiffInputs = showMulti && ac.stampNameMode === 'different';
+
   if ($('attStampSelect') && $('attStampSelect').value !== ac.stamp) {
     $('attStampSelect').value = ac.stamp;
   }
+  if ($('attStampQtyInput')) {
+    $('attStampQtyInput').value = stampQty;
+    $('attStampQtyInput').disabled = !hasStamp;
+  }
+  if ($('attStampMinusBtn')) $('attStampMinusBtn').disabled = !hasStamp || stampQty <= 1;
+  if ($('attStampPlusBtn')) $('attStampPlusBtn').disabled = !hasStamp || stampQty >= 50;
 
-  if ($('attStampMiniCard')) {
-    $('attStampMiniCard').classList.toggle('is-none', !hasStamp);
-    const stTier = hasStamp ? STAMP_TIERS[ac.stamp] : null;
-    if ($('attStampMiniKicker')) {
-      $('attStampMiniKicker').textContent = hasStamp ? at.stampMiniKicker : at.stampMiniNone;
-    }
-    if ($('attStampNamePreviewMini')) {
-      $('attStampNamePreviewMini').textContent = hasStamp ? stPreviewText : at.optNone;
-    }
-    if ($('attStampMiniPrice')) {
-      $('attStampMiniPrice').textContent = stTier
-        ? (isAr ? `${stTier.price} ${t.egp}` : t.quotePill)
-        : '—';
+  if ($('attStampNameInput')) {
+    $('attStampNameInput').disabled = !hasStamp;
+  }
+  if ($('attStampNameSingleWrap')) {
+    $('attStampNameSingleWrap').style.opacity = showDiffInputs ? '0.45' : '1';
+    if ($('attStampNameInput')) {
+      $('attStampNameInput').disabled = !hasStamp || showDiffInputs;
     }
   }
+  if ($('attStampMultiBox')) {
+    $('attStampMultiBox').hidden = !showMulti;
+  }
+  $('attStampModeSameBtn')?.classList.toggle('active', ac.stampNameMode === 'same');
+  $('attStampModeDiffBtn')?.classList.toggle('active', ac.stampNameMode === 'different');
+  renderStampDiffGridIfNeeded(hasStamp, stampQty, showDiffInputs);
+
+  updateStampPreviewVisuals();
 
   if ($('attDimsNote')) {
     $('attDimsNote').textContent = ac.side === 'stamp'
@@ -912,13 +1048,15 @@ function renderAttendanceSection() {
       : `${at.dimsPrefix} ${isAr ? tier.dims : tier.dimsEn} — ${at.printNote}`;
   }
 
-  const stampCost = hasStamp && STAMP_TIERS[ac.stamp] ? STAMP_TIERS[ac.stamp].price : 0;
+  const stampCost = hasStamp && STAMP_TIERS[ac.stamp] ? STAMP_TIERS[ac.stamp].price * stampQty : 0;
   const total = tier.price * (Math.max(1, Number(ac.qty) || 1)) + stampCost;
   if ($('attTotalPrice')) {
     $('attTotalPrice').textContent = isAr ? `${total} ${t.egp}` : t.quotePill;
   }
   if ($('attAddToCartBtn')) {
-    $('attAddToCartBtn').textContent = hasStamp ? at.addBtn : at.addOnlyBtn;
+    $('attAddToCartBtn').textContent = hasStamp
+      ? (stampQty > 1 ? at.addMultiBtn : at.addBtn)
+      : at.addOnlyBtn;
   }
   if ($('attDesignerLink')) {
     const q = new URLSearchParams({
@@ -1401,6 +1539,27 @@ async function init() {
   });
   $('attStampNameInput').addEventListener('input', (e) => {
     state.attCard.stampName = e.target.value;
+    state.attCard.stampNames[0] = e.target.value;
+    updateStampPreviewVisuals();
+  });
+  $('attStampMinusBtn').addEventListener('click', () => {
+    state.attCard.stampQty = Math.max(1, (parseInt(state.attCard.stampQty, 10) || 1) - 1);
+    renderAttendanceSection();
+  });
+  $('attStampPlusBtn').addEventListener('click', () => {
+    state.attCard.stampQty = Math.min(50, (parseInt(state.attCard.stampQty, 10) || 1) + 1);
+    renderAttendanceSection();
+  });
+  $('attStampQtyInput').addEventListener('input', (e) => {
+    state.attCard.stampQty = Math.max(1, Math.min(50, parseInt(e.target.value, 10) || 1));
+    renderAttendanceSection();
+  });
+  $('attStampModeSameBtn').addEventListener('click', () => {
+    state.attCard.stampNameMode = 'same';
+    renderAttendanceSection();
+  });
+  $('attStampModeDiffBtn').addEventListener('click', () => {
+    state.attCard.stampNameMode = 'different';
     renderAttendanceSection();
   });
   $('attQtyInput').addEventListener('input', (e) => {
@@ -1432,6 +1591,7 @@ async function init() {
     const mt = ac.meeting.trim();
     const stName = ac.stampName.trim() || mt || ch;
     const qty = Math.max(1, parseInt(ac.qty, 10) || 1);
+    const stampQty = Math.max(1, Math.min(50, parseInt(ac.stampQty, 10) || 1));
 
     const cardItem = {
       kind: 'attendance_card',
@@ -1440,18 +1600,33 @@ async function init() {
       meetingName: mt,
       qty,
     };
-    state.cart = normalizeCart([...state.cart, cardItem]);
+    const nextCart = [...state.cart, cardItem];
     const hasStamp = ac.stamp === 'wood' || ac.stamp === 'logo';
     if (hasStamp) {
-      state.cart = normalizeCart([...state.cart, {
-        kind: 'stamp',
-        stampType: ac.stamp,
-        stampName: stName,
-        churchName: ch,
-        meetingName: mt,
-        qty: 1,
-      }]);
+      if (stampQty > 1 && ac.stampNameMode === 'different') {
+        for (let i = 0; i < stampQty; i += 1) {
+          const customName = String(ac.stampNames[i] || '').trim() || (stName ? `${stName} #${i + 1}` : `ختم #${i + 1}`);
+          nextCart.push({
+            kind: 'stamp',
+            stampType: ac.stamp,
+            stampName: customName,
+            churchName: ch,
+            meetingName: mt,
+            qty: 1,
+          });
+        }
+      } else {
+        nextCart.push({
+          kind: 'stamp',
+          stampType: ac.stamp,
+          stampName: stName,
+          churchName: ch,
+          meetingName: mt,
+          qty: stampQty,
+        });
+      }
     }
+    state.cart = normalizeCart(nextCart);
     saveCart();
     renderCart();
     const btn = $('attAddToCartBtn');
@@ -1459,7 +1634,10 @@ async function init() {
     setTimeout(() => {
       const curAt = ATT_I18N[state.lang] || ATT_I18N.ar;
       const curHasStamp = state.attCard.stamp === 'wood' || state.attCard.stamp === 'logo';
-      btn.textContent = curHasStamp ? curAt.addBtn : curAt.addOnlyBtn;
+      const curSQty = Math.max(1, parseInt(state.attCard.stampQty, 10) || 1);
+      btn.textContent = curHasStamp
+        ? (curSQty > 1 ? curAt.addMultiBtn : curAt.addBtn)
+        : curAt.addOnlyBtn;
     }, 1200);
   });
 

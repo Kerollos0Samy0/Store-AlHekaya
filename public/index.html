@@ -145,7 +145,7 @@
             </div>
           </div>
 
-          <div class="form-row-2">
+          <div class="att-stamp-row">
             <div class="form-group">
               <label for="attStampSelect" id="attLblStamp">الختم المخصص (أساسي مع الكارت)</label>
               <select id="attStampSelect" class="age-select">
@@ -154,10 +154,29 @@
                 <option value="none" id="attOptNoStamp">بدون ختم (لدي ختم مسبقاً)</option>
               </select>
             </div>
-            <div class="form-group">
+            <div class="form-group" id="attStampQtyGroup">
+              <label for="attStampQtyInput" id="attLblStampQty">عدد الأختام</label>
+              <div class="att-stepper">
+                <button type="button" class="att-step-btn" id="attStampMinusBtn" aria-label="Decrease stamp quantity">−</button>
+                <input type="number" id="attStampQtyInput" min="1" max="50" value="1" />
+                <button type="button" class="att-step-btn" id="attStampPlusBtn" aria-label="Increase stamp quantity">+</button>
+              </div>
+            </div>
+            <div class="form-group" id="attStampNameSingleWrap">
               <label for="attStampNameInput" id="attLblStampName">اسم الختم (النص المحفور)</label>
               <input type="text" id="attStampNameInput" placeholder="مثال: أسرة القديسين / كنيسة العذراء..." />
             </div>
+          </div>
+
+          <div class="att-stamp-multi-box" id="attStampMultiBox" hidden>
+            <div class="att-stamp-mode-bar">
+              <span class="att-stamp-mode-hint" id="attStampModeHint">أسماء الأختام المطلوبة:</span>
+              <div class="att-stamp-mode-pills">
+                <button type="button" class="att-mode-btn active" id="attStampModeSameBtn">نفس الاسم لكل الأختام</button>
+                <button type="button" class="att-mode-btn" id="attStampModeDiffBtn">أسماء مختلفة لكل ختم</button>
+              </div>
+            </div>
+            <div class="att-stamp-diff-grid" id="attStampDiffGrid" hidden></div>
           </div>
 
           <div class="form-group">

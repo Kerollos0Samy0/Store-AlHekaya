@@ -1243,6 +1243,113 @@ html[dir="rtl"] .drawer-backdrop { justify-content: flex-start; }
 .att-tier-btn .tier-c { font-weight: 900; font-size: 0.9rem; color: var(--ink-primary); }
 .att-tier-btn .tier-d { font-size: 0.7rem; color: var(--ink-muted); font-weight: 700; }
 .att-tier-btn .tier-p { font-weight: 900; font-size: 0.82rem; color: var(--crimson); }
+.att-stamp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) 136px minmax(0, 1.3fr);
+  gap: 10px;
+  align-items: end;
+}
+.att-stepper {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #fff;
+  height: 41px;
+}
+.att-step-btn {
+  width: 36px;
+  border: none;
+  background: var(--bg-linen);
+  color: var(--ink-primary);
+  font-size: 1.1rem;
+  font-weight: 900;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.att-step-btn:hover:not(:disabled) {
+  background: var(--crimson);
+  color: #fff;
+}
+.att-step-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.att-stepper input[type="number"] {
+  border: none !important;
+  border-radius: 0 !important;
+  text-align: center;
+  padding: 6px 2px !important;
+  font-weight: 900;
+  min-width: 0;
+  flex: 1;
+}
+.att-stamp-multi-box {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px dashed #dfc8a2;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.att-stamp-multi-box[hidden],
+.att-stamp-diff-grid[hidden] {
+  display: none !important;
+}
+.att-stamp-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.att-stamp-mode-hint {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-secondary);
+}
+.att-stamp-mode-pills {
+  display: inline-flex;
+  background: var(--bg-linen);
+  border: 1px solid var(--border-warm);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 4px;
+}
+.att-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.att-mode-btn.active {
+  background: var(--crimson);
+  color: #fff;
+}
+.att-stamp-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.att-stamp-diff-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.att-stamp-diff-item label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--crimson);
+}
 .att-qty-row {
   display: flex;
   align-items: center;
@@ -1325,5 +1432,5 @@ html[dir="rtl"] .drawer-backdrop { justify-content: flex-start; }
   .hero-cta-row, .hero-metrics { justify-content: center; }
   .detail-layout, .attendance-card-shell { grid-template-columns: 1fr; }
   .att-tier-grid { grid-template-columns: repeat(2, 1fr); }
-  .form-row-2, .pay-options, .modal-size-grid { grid-template-columns: 1fr; }
+  .form-row-2, .att-stamp-row, .att-stamp-diff-grid, .pay-options, .modal-size-grid { grid-template-columns: 1fr; }
 }

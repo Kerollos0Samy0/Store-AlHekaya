@@ -440,24 +440,31 @@ const STAMP_TIERS = {
 
 const ATT_I18N = {
   ar: {
-    heroBtn: 'كارت الحضور المخصص',
+    heroBtn: 'كارت الحضور والختم',
     badge: '★ المنتج الأكثر طلباً للكنائس',
-    title: 'كارت الحضور المخصص (+ الختم)',
-    desc: 'صمّم كارت الحضور باسم الكنيسة والاجتماع، اختار عدد الدوائر (من 4 إلى 20 حضور) مع إمكانية إضافة الختم الخشب الخاص بالاجتماع.',
+    title: 'كارت الحضور والختم المخصص',
+    desc: 'صمّم كارت الحضور باسم الكنيسة والاجتماع (من 4 إلى 20 دايرة) مع الختم الخشب المخصص المحفور بالاسم المطلوب.',
     frontBtn: 'الوجه الأمامي',
     backBtn: 'الوجه الخلفي',
+    stampTabBtn: 'صورة الختم',
     lblCircles: 'اختر عدد الدوائر والمقاس:',
     lblChurch: 'اسم الكنيسة',
     phChurch: 'مثال: كنيسة السيدة العذراء...',
     lblMeeting: 'اسم الاجتماع / الخدمة',
     phMeeting: 'مثال: اجتماع ابتدائي / شباب...',
     lblQty: 'عدد الكروت المطلوب',
-    lblStamp: 'إضافة الختم (اختياري)',
-    optNone: 'بدون ختم حالياً',
-    optWood: '+ ختم خشب باسم الاجتماع (100 ج.م)',
-    optLogo: '+ ختم مخصص باللوجو 4 سم (300 ج.م)',
+    lblStamp: 'الختم المخصص (أساسي مع الكارت)',
+    lblStampName: 'اسم الختم (النص المحفور)',
+    phStampName: 'مثال: أسرة القديسين / كنيسة العذراء...',
+    optNone: 'بدون ختم (لدي ختم مسبقاً)',
+    optWood: 'ختم خشب حفر ليزر — أساسي (100 ج.م)',
+    optLogo: 'ختم مخصص باللوجو 4 سم (300 ج.م)',
+    stampMiniKicker: 'الختم المرفق (أساسي)',
+    stampMiniNone: 'بدون ختم',
+    stampDimsNote: 'ختم خشب حفر ليزر — جاهز للاستخدام على كارت الحضور',
     totalLbl: 'الإجمالي:',
-    addBtn: 'أضف الكارت للسلة',
+    addBtn: 'أضف الكارت والختم للسلة',
+    addOnlyBtn: 'أضف الكارت للسلة',
     addedBtn: '✓ تم الإضافة للسلة',
     designerBtn: 'أداة تجهيز الكارت للطباعة (PDF / PNG)',
     circleWord: 'دوائر',
@@ -466,24 +473,31 @@ const ATT_I18N = {
     needChurch: 'من فضلك اكتب اسم الكنيسة أو الاجتماع.',
   },
   en: {
-    heroBtn: 'Custom Attendance Card',
+    heroBtn: 'Attendance Card & Stamp',
     badge: '★ Most Popular for Churches',
-    title: 'Custom Attendance Card (+ Stamp)',
-    desc: 'Personalize attendance cards with your church & group name, choose 4 to 20 circles, and optionally add a matching wooden stamp.',
+    title: 'Custom Attendance Card & Stamp',
+    desc: 'Personalize attendance cards with your church & group name (4 to 20 circles) paired with your custom engraved wooden stamp.',
     frontBtn: 'Front Side',
     backBtn: 'Back Side',
+    stampTabBtn: 'Stamp Preview',
     lblCircles: 'Choose Circles Count & Size:',
     lblChurch: 'Church Name',
     phChurch: 'e.g. St. Mary Coptic Church...',
     lblMeeting: 'Meeting / Group Name',
     phMeeting: 'e.g. Primary / Youth...',
     lblQty: 'Cards Quantity',
-    lblStamp: 'Add Custom Stamp (Optional)',
-    optNone: 'No Stamp',
-    optWood: '+ Custom Laser Wood Stamp',
-    optLogo: '+ Custom Logo Stamp (4 cm)',
+    lblStamp: 'Custom Stamp (Included Essential)',
+    lblStampName: 'Stamp Name (Engraved Text)',
+    phStampName: 'e.g. St. Mark Youth / St. Mary...',
+    optNone: 'Cards Only (Already have a stamp)',
+    optWood: 'Laser Wood Stamp — Primary',
+    optLogo: 'Custom Logo Stamp (4 cm)',
+    stampMiniKicker: 'Included Stamp (Primary)',
+    stampMiniNone: 'No Stamp',
+    stampDimsNote: 'Laser-engraved wooden stamp — matched to attendance circles',
     totalLbl: 'Total:',
-    addBtn: 'Add Card to Cart',
+    addBtn: 'Add Card & Stamp to Cart',
+    addOnlyBtn: 'Add Card to Cart',
     addedBtn: '✓ Added to Cart',
     designerBtn: 'Open Print Customizer (PDF / PNG)',
     circleWord: 'Circles',
@@ -492,24 +506,31 @@ const ATT_I18N = {
     needChurch: 'Please enter church or meeting name.',
   },
   it: {
-    heroBtn: 'Tessera Presenze',
+    heroBtn: 'Tessera & Timbro',
     badge: '★ Più Richiesto dalle Chiese',
-    title: 'Tessera Presenze Personalizzata (+ Timbro)',
-    desc: 'Personalizza la tessera con il nome della chiesa e del gruppo (da 4 a 20 timbri) e aggiungi un timbro in legno.',
+    title: 'Tessera Presenze & Timbro Personalizzato',
+    desc: 'Personalizza la tessera con il nome della chiesa e del gruppo (4–20 cerchi) con il timbro in legno inciso incluso.',
     frontBtn: 'Fronte',
     backBtn: 'Retro',
+    stampTabBtn: 'Timbro',
     lblCircles: 'Scegli Numero di Cerchi:',
     lblChurch: 'Nome della Chiesa',
     phChurch: 'Es. Chiesa di Santa Maria...',
     lblMeeting: 'Gruppo / Incontro',
     phMeeting: 'Es. Catechismo / Giovani...',
     lblQty: 'Quantità Tessere',
-    lblStamp: 'Aggiungi Timbro (Opzionale)',
-    optNone: 'Senza Timbro',
-    optWood: '+ Timbro in Legno Laser',
-    optLogo: '+ Timbro Logo (4 cm)',
+    lblStamp: 'Timbro Personalizzato (Principale)',
+    lblStampName: 'Testo sul Timbro',
+    phStampName: 'Es. Gruppo San Marco...',
+    optNone: 'Solo Tessere (Ho già un timbro)',
+    optWood: 'Timbro in Legno Laser — Principale',
+    optLogo: 'Timbro Logo (4 cm)',
+    stampMiniKicker: 'Timbro Incluso (Principale)',
+    stampMiniNone: 'Senza Timbro',
+    stampDimsNote: 'Timbro in legno inciso al laser per le presenze',
     totalLbl: 'Totale:',
-    addBtn: 'Aggiungi al Carrello',
+    addBtn: 'Aggiungi Tessera e Timbro',
+    addOnlyBtn: 'Aggiungi al Carrello',
     addedBtn: '✓ Aggiunto',
     designerBtn: 'Apri Strumento Stampa (PDF / PNG)',
     circleWord: 'Cerchi',
@@ -518,24 +539,31 @@ const ATT_I18N = {
     needChurch: 'Inserisci il nome della chiesa o del gruppo.',
   },
   fr: {
-    heroBtn: 'Carte de Présence',
+    heroBtn: 'Carte & Tampon',
     badge: '★ Produit Phare des Églises',
-    title: 'Carte de Présence Personnalisée (+ Tampon)',
-    desc: 'Personnalisez avec le nom de votre église et groupe (4 à 20 cercles) avec option de tampon en bois gravé.',
+    title: 'Carte de Présence & Tampon Personnalisé',
+    desc: 'Personnalisez avec le nom de votre église et groupe (4 à 20 cercles) avec votre tampon en bois gravé inclus.',
     frontBtn: 'Recto',
     backBtn: 'Verso',
+    stampTabBtn: 'Tampon',
     lblCircles: 'Nombre de Cercles & Format :',
     lblChurch: 'Nom de l’Église',
     phChurch: 'Ex. Église Sainte-Marie...',
     lblMeeting: 'Nom du Groupe',
     phMeeting: 'Ex. Catéchisme / Jeunes...',
     lblQty: 'Quantité de Cartes',
-    lblStamp: 'Ajouter un Tampon (Optionnel)',
-    optNone: 'Sans Tampon',
-    optWood: '+ Tampon Bois Gravé Laser',
-    optLogo: '+ Tampon Logo (4 cm)',
+    lblStamp: 'Tampon Personnalisé (Essentiel)',
+    lblStampName: 'Nom / Texte du Tampon',
+    phStampName: 'Ex. Jeunes Saint-Marc...',
+    optNone: 'Cartes seules (J’ai déjà un tampon)',
+    optWood: 'Tampon Bois Gravé — Principal',
+    optLogo: 'Tampon Logo (4 cm)',
+    stampMiniKicker: 'Tampon Inclus (Principal)',
+    stampMiniNone: 'Sans Tampon',
+    stampDimsNote: 'Tampon en bois gravé au laser pour cartes de présence',
     totalLbl: 'Total :',
-    addBtn: 'Ajouter au Panier',
+    addBtn: 'Ajouter Carte & Tampon',
+    addOnlyBtn: 'Ajouter au Panier',
     addedBtn: '✓ Ajouté',
     designerBtn: 'Outil d’Impression (PDF / PNG)',
     circleWord: 'Cercles',
@@ -544,24 +572,31 @@ const ATT_I18N = {
     needChurch: 'Veuillez saisir le nom de l’église ou du groupe.',
   },
   de: {
-    heroBtn: 'Anwesenheitskarte',
+    heroBtn: 'Anwesenheitskarte & Stempel',
     badge: '★ Beliebtestes Gemeinde-Produkt',
-    title: 'Individuelle Anwesenheitskarte (+ Stempel)',
-    desc: 'Personalisiert mit Gemeinde- & Gruppennamen (4 bis 20 Stempelfelder) sowie optionalem Holzstempel.',
+    title: 'Anwesenheitskarte & Holzstempel',
+    desc: 'Personalisiert mit Gemeinde- & Gruppennamen (4 bis 20 Stempelfelder) inklusive individuellem Holzstempel.',
     frontBtn: 'Vorderseite',
     backBtn: 'Rückseite',
+    stampTabBtn: 'Stempel-Bild',
     lblCircles: 'Anzahl Kreise & Format:',
     lblChurch: 'Gemeinde / Kirche',
     phChurch: 'z.B. St. Maria Gemeinde...',
     lblMeeting: 'Gruppe / Treffen',
     phMeeting: 'z.B. Kinder / Jugend...',
     lblQty: 'Anzahl Karten',
-    lblStamp: 'Stempel hinzufügen (Optional)',
-    optNone: 'Ohne Stempel',
-    optWood: '+ Laser-Holzstempel',
-    optLogo: '+ Logo-Stempel (4 cm)',
+    lblStamp: 'Individueller Stempel (Standard)',
+    lblStampName: 'Stempel-Text (Gravur)',
+    phStampName: 'z.B. St. Markus Jugend...',
+    optNone: 'Nur Karten (Stempel vorhanden)',
+    optWood: 'Laser-Holzstempel — Standard',
+    optLogo: 'Logo-Stempel (4 cm)',
+    stampMiniKicker: 'Enthaltener Stempel',
+    stampMiniNone: 'Ohne Stempel',
+    stampDimsNote: 'Lasergravierter Holzstempel passend zur Anwesenheitskarte',
     totalLbl: 'Gesamt:',
-    addBtn: 'In den Warenkorb',
+    addBtn: 'Karte & Stempel in den Warenkorb',
+    addOnlyBtn: 'In den Warenkorb',
     addedBtn: '✓ Hinzugefügt',
     designerBtn: 'Druck-Designer öffnen (PDF / PNG)',
     circleWord: 'Felder',
@@ -576,7 +611,7 @@ function cartItemKey(c) {
     return `card::${c.circles}::${c.churchName || ''}::${c.meetingName || ''}`;
   }
   if (c.kind === 'stamp') {
-    return `stamp::${c.stampType || 'wood'}::${c.churchName || ''}::${c.meetingName || ''}`;
+    return `stamp::${c.stampType || 'wood'}::${c.stampName || ''}::${c.churchName || ''}::${c.meetingName || ''}`;
   }
   return `ws::${Number(c.index)}::${c.size || 'A3'}`;
 }
@@ -600,6 +635,7 @@ function normalizeCart(rawCart) {
       normalized = {
         kind: 'stamp',
         stampType: c.stampType === 'logo' ? 'logo' : 'wood',
+        stampName: String(c.stampName || ''),
         churchName: String(c.churchName || ''),
         meetingName: String(c.meetingName || ''),
         qty,
@@ -633,8 +669,9 @@ const state = {
     side: 'front',
     church: '',
     meeting: '',
+    stampName: '',
     qty: 50,
-    stamp: 'none',
+    stamp: 'wood',
   },
 };
 
@@ -764,6 +801,7 @@ function applyUiTranslations() {
   $('attDesc').textContent = at.desc;
   $('attSideFrontBtn').textContent = at.frontBtn;
   $('attSideBackBtn').textContent = at.backBtn;
+  $('attSideStampBtn').textContent = at.stampTabBtn;
   $('attLblCircles').textContent = at.lblCircles;
   $('attLblChurch').textContent = at.lblChurch;
   $('attChurchInput').placeholder = at.phChurch;
@@ -771,11 +809,12 @@ function applyUiTranslations() {
   $('attMeetingInput').placeholder = at.phMeeting;
   $('attLblQty').textContent = at.lblQty;
   $('attLblStamp').textContent = at.lblStamp;
+  $('attLblStampName').textContent = at.lblStampName;
+  $('attStampNameInput').placeholder = at.phStampName;
   $('attOptNoStamp').textContent = at.optNone;
   $('attOptWoodStamp').textContent = at.optWood;
   $('attOptLogoStamp').textContent = at.optLogo;
   $('attTotalLbl').textContent = at.totalLbl;
-  $('attAddToCartBtn').textContent = at.addBtn;
   $('attDesignerLink').textContent = at.designerBtn;
 
   document.querySelectorAll('.lang-btn').forEach((b) => {
@@ -819,23 +858,67 @@ function renderAttendanceSection() {
     wrap.dataset.side = ac.side;
   }
   const img = $('attCardImg');
-  if (img) img.src = `/assets/cards/card-${ac.circles}-${ac.side}.svg`;
+  if (img && (ac.side === 'front' || ac.side === 'back')) {
+    img.src = `/assets/cards/card-${ac.circles}-${ac.side}.svg`;
+  }
+  if ($('attStampStage')) {
+    $('attStampStage').hidden = ac.side !== 'stamp';
+  }
 
   $('attSideFrontBtn')?.classList.toggle('active', ac.side === 'front');
   $('attSideBackBtn')?.classList.toggle('active', ac.side === 'back');
+  $('attSideStampBtn')?.classList.toggle('active', ac.side === 'stamp');
 
   const chText = ac.church.trim() || (isAr ? 'كنيسة .......' : at.phChurch.replace('...', ''));
   const mtText = ac.meeting.trim() || (isAr ? 'اجتماع .......' : at.phMeeting.replace('...', ''));
   if ($('attChurchPreview')) $('attChurchPreview').textContent = chText;
   if ($('attMeetingPreview')) $('attMeetingPreview').textContent = mtText;
-  if ($('attDimsNote')) {
-    $('attDimsNote').textContent = `${at.dimsPrefix} ${isAr ? tier.dims : tier.dimsEn} — ${at.printNote}`;
+
+  const hasStamp = ac.stamp === 'wood' || ac.stamp === 'logo';
+  const fallbackStampText = ac.meeting.trim() || ac.church.trim() || (isAr ? 'اسم الختم .......' : at.phStampName.replace('...', ''));
+  const stPreviewText = ac.stampName.trim() || fallbackStampText;
+  if ($('attStampTextBig')) {
+    $('attStampTextBig').textContent = hasStamp ? stPreviewText : at.stampMiniNone;
+  }
+  if ($('attStampSealBadge')) {
+    $('attStampSealBadge').style.opacity = hasStamp ? '1' : '0.35';
+  }
+  if ($('attStampNameInput')) {
+    $('attStampNameInput').disabled = !hasStamp;
+  }
+  if ($('attStampSelect') && $('attStampSelect').value !== ac.stamp) {
+    $('attStampSelect').value = ac.stamp;
   }
 
-  const stampCost = ac.stamp !== 'none' && STAMP_TIERS[ac.stamp] ? STAMP_TIERS[ac.stamp].price : 0;
+  if ($('attStampMiniCard')) {
+    $('attStampMiniCard').classList.toggle('is-none', !hasStamp);
+    const stTier = hasStamp ? STAMP_TIERS[ac.stamp] : null;
+    if ($('attStampMiniKicker')) {
+      $('attStampMiniKicker').textContent = hasStamp ? at.stampMiniKicker : at.stampMiniNone;
+    }
+    if ($('attStampNamePreviewMini')) {
+      $('attStampNamePreviewMini').textContent = hasStamp ? stPreviewText : at.optNone;
+    }
+    if ($('attStampMiniPrice')) {
+      $('attStampMiniPrice').textContent = stTier
+        ? (isAr ? `${stTier.price} ${t.egp}` : t.quotePill)
+        : '—';
+    }
+  }
+
+  if ($('attDimsNote')) {
+    $('attDimsNote').textContent = ac.side === 'stamp'
+      ? at.stampDimsNote
+      : `${at.dimsPrefix} ${isAr ? tier.dims : tier.dimsEn} — ${at.printNote}`;
+  }
+
+  const stampCost = hasStamp && STAMP_TIERS[ac.stamp] ? STAMP_TIERS[ac.stamp].price : 0;
   const total = tier.price * (Math.max(1, Number(ac.qty) || 1)) + stampCost;
   if ($('attTotalPrice')) {
     $('attTotalPrice').textContent = isAr ? `${total} ${t.egp}` : t.quotePill;
+  }
+  if ($('attAddToCartBtn')) {
+    $('attAddToCartBtn').textContent = hasStamp ? at.addBtn : at.addOnlyBtn;
   }
   if ($('attDesignerLink')) {
     const q = new URLSearchParams({
@@ -1124,14 +1207,15 @@ function getCartItemDisplay(ci, lang) {
   if (ci.kind === 'stamp') {
     const st = STAMP_TIERS[ci.stampType] || STAMP_TIERS.wood;
     const title = lang === 'ar' ? st.ar : st.en;
-    const varLabel = [ci.churchName, ci.meetingName].filter(Boolean).join(' • ') || 'STD';
+    const stampTxt = ci.stampName ? (lang === 'ar' ? `الختم: ${ci.stampName}` : `Stamp: ${ci.stampName}`) : '';
+    const varLabel = [stampTxt, ci.churchName, ci.meetingName].filter(Boolean).join(' • ') || 'STD';
     const unitPrice = isQuote ? 0 : st.price;
     return {
       title,
       varLabel,
       unitPrice,
       isQuote,
-      thumb: `/assets/cards/attendance-card-thumb.png`,
+      thumb: `/assets/cards/stamp-wood.jpg`,
     };
   }
   const w = state.workshops.find((x) => x.index === ci.index);
@@ -1299,12 +1383,24 @@ async function init() {
     state.attCard.side = 'back';
     renderAttendanceSection();
   });
+  $('attSideStampBtn').addEventListener('click', () => {
+    state.attCard.side = 'stamp';
+    renderAttendanceSection();
+  });
+  $('attStampMiniCard').addEventListener('click', () => {
+    state.attCard.side = state.attCard.side === 'stamp' ? 'front' : 'stamp';
+    renderAttendanceSection();
+  });
   $('attChurchInput').addEventListener('input', (e) => {
     state.attCard.church = e.target.value;
     renderAttendanceSection();
   });
   $('attMeetingInput').addEventListener('input', (e) => {
     state.attCard.meeting = e.target.value;
+    renderAttendanceSection();
+  });
+  $('attStampNameInput').addEventListener('input', (e) => {
+    state.attCard.stampName = e.target.value;
     renderAttendanceSection();
   });
   $('attQtyInput').addEventListener('input', (e) => {
@@ -1334,6 +1430,7 @@ async function init() {
     const ac = state.attCard;
     const ch = ac.church.trim();
     const mt = ac.meeting.trim();
+    const stName = ac.stampName.trim() || mt || ch;
     const qty = Math.max(1, parseInt(ac.qty, 10) || 1);
 
     const cardItem = {
@@ -1344,10 +1441,12 @@ async function init() {
       qty,
     };
     state.cart = normalizeCart([...state.cart, cardItem]);
-    if (ac.stamp === 'wood' || ac.stamp === 'logo') {
+    const hasStamp = ac.stamp === 'wood' || ac.stamp === 'logo';
+    if (hasStamp) {
       state.cart = normalizeCart([...state.cart, {
         kind: 'stamp',
         stampType: ac.stamp,
+        stampName: stName,
         churchName: ch,
         meetingName: mt,
         qty: 1,
@@ -1357,7 +1456,11 @@ async function init() {
     renderCart();
     const btn = $('attAddToCartBtn');
     btn.textContent = at.addedBtn;
-    setTimeout(() => { btn.textContent = (ATT_I18N[state.lang] || ATT_I18N.ar).addBtn; }, 1200);
+    setTimeout(() => {
+      const curAt = ATT_I18N[state.lang] || ATT_I18N.ar;
+      const curHasStamp = state.attCard.stamp === 'wood' || state.attCard.stamp === 'logo';
+      btn.textContent = curHasStamp ? curAt.addBtn : curAt.addOnlyBtn;
+    }, 1200);
   });
 
   $('searchInput').addEventListener('input', (e) => {

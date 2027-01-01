@@ -94,21 +94,42 @@
           <div class="att-preview-tabs">
             <button type="button" class="att-side-btn active" id="attSideFrontBtn">الوجه الأمامي</button>
             <button type="button" class="att-side-btn" id="attSideBackBtn">الوجه الخلفي</button>
+            <button type="button" class="att-side-btn" id="attSideStampBtn">صورة الختم</button>
           </div>
           <div class="att-canvas-wrap" id="attCanvasWrap" data-circles="12" data-side="front">
             <img id="attCardImg" src="/assets/cards/card-12-front.svg" alt="كارت الحضور" class="att-card-svg" />
             <div class="att-overlay-text" id="attOverlayText">
-              <div class="att-church-preview" id="attChurchPreview">كنيسة .................</div>
-              <div class="att-meeting-preview" id="attMeetingPreview">اجتماع .................</div>
+              <div class="att-church-preview" id="attChurchPreview">كنيسة .......</div>
+              <div class="att-meeting-preview" id="attMeetingPreview">اجتماع .......</div>
+            </div>
+            <div class="att-stamp-stage" id="attStampStage" hidden>
+              <img src="/assets/cards/stamp-wood.jpg" alt="الختم الخشب المخصص" class="att-stamp-photo" />
+              <div class="att-stamp-seal-badge" id="attStampSealBadge">
+                <svg viewBox="0 0 120 120" class="att-seal-ring" aria-hidden="true">
+                  <circle cx="60" cy="60" r="54" fill="rgba(255,250,242,0.92)" stroke="#7a1c1c" stroke-width="3" />
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#7a1c1c" stroke-width="1.2" stroke-dasharray="3 2" />
+                  <path d="M60 18 L60 32 M53 25 L67 25" stroke="#7a1c1c" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+                <div class="att-seal-text" id="attStampTextBig">اسم الختم .......</div>
+              </div>
             </div>
           </div>
           <div class="att-dims-note" id="attDimsNote">المقاس الفعلي: 7 × 15 سم — طباعة وش وضهر</div>
+
+          <button type="button" class="att-stamp-mini-card" id="attStampMiniCard" title="اضغط لتكبير معاينة الختم">
+            <img src="/assets/cards/stamp-wood.jpg" alt="الختم" class="att-stamp-mini-img" />
+            <div class="att-stamp-mini-info">
+              <span class="att-stamp-mini-kicker" id="attStampMiniKicker">الختم المرفق (أساسي)</span>
+              <strong class="att-stamp-mini-name" id="attStampNamePreviewMini">اسم الختم .......</strong>
+              <span class="att-stamp-mini-price" id="attStampMiniPrice">100 ج.م</span>
+            </div>
+          </button>
         </div>
 
         <div class="attendance-config-pane">
           <div class="att-badge" id="attBadge">★ المنتج الأكثر طلباً للكنائس</div>
-          <h2 class="att-title" id="attTitle">كارت الحضور المخصص (+ الختم)</h2>
-          <p class="att-desc" id="attDesc">صمّم كارت الحضور باسم الكنيسة والاجتماع، اختار عدد الدوائر (من 4 إلى 20 حضور) مع إمكانية إضافة الختم الخشب الخاص بالاجتماع.</p>
+          <h2 class="att-title" id="attTitle">كارت الحضور والختم المخصص</h2>
+          <p class="att-desc" id="attDesc">صمّم كارت الحضور باسم الكنيسة والاجتماع (من 4 إلى 20 دايرة) مع الختم الخشب المخصص المحفور بالاسم المطلوب.</p>
 
           <div class="att-field-lbl" id="attLblCircles">اختر عدد الدوائر والمقاس:</div>
           <div class="att-tier-grid" id="attTierGrid"></div>
@@ -126,33 +147,38 @@
 
           <div class="form-row-2">
             <div class="form-group">
-              <label for="attQtyInput" id="attLblQty">عدد الكروت المطلوب</label>
-              <div class="att-qty-wrap">
-                <input type="number" id="attQtyInput" min="1" max="5000" value="50" />
-                <div class="att-qty-presets">
-                  <button type="button" class="att-preset-btn" data-qty="25">25</button>
-                  <button type="button" class="att-preset-btn active" data-qty="50">50</button>
-                  <button type="button" class="att-preset-btn" data-qty="100">100</button>
-                  <button type="button" class="att-preset-btn" data-qty="200">200</button>
-                </div>
-              </div>
+              <label for="attStampSelect" id="attLblStamp">الختم المخصص (أساسي مع الكارت)</label>
+              <select id="attStampSelect" class="age-select">
+                <option value="wood" id="attOptWoodStamp" selected>ختم خشب حفر ليزر — أساسي (100 ج.م)</option>
+                <option value="logo" id="attOptLogoStamp">ختم مخصص باللوجو 4 سم (300 ج.م)</option>
+                <option value="none" id="attOptNoStamp">بدون ختم (لدي ختم مسبقاً)</option>
+              </select>
             </div>
             <div class="form-group">
-              <label for="attStampSelect" id="attLblStamp">إضافة الختم (اختياري)</label>
-              <select id="attStampSelect" class="age-select">
-                <option value="none" id="attOptNoStamp">بدون ختم حالياً</option>
-                <option value="wood" id="attOptWoodStamp">+ ختم خشب باسم الاجتماع (100 ج.م)</option>
-                <option value="logo" id="attOptLogoStamp">+ ختم مخصص باللوجو 4 سم (300 ج.م)</option>
-              </select>
+              <label for="attStampNameInput" id="attLblStampName">اسم الختم (النص المحفور)</label>
+              <input type="text" id="attStampNameInput" placeholder="مثال: أسرة القديسين / كنيسة العذراء..." />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="attQtyInput" id="attLblQty">عدد الكروت المطلوب</label>
+            <div class="att-qty-row">
+              <input type="number" id="attQtyInput" min="1" max="5000" value="50" />
+              <div class="att-qty-presets">
+                <button type="button" class="att-preset-btn" data-qty="25">25</button>
+                <button type="button" class="att-preset-btn active" data-qty="50">50</button>
+                <button type="button" class="att-preset-btn" data-qty="100">100</button>
+                <button type="button" class="att-preset-btn" data-qty="200">200</button>
+              </div>
             </div>
           </div>
 
           <div class="att-actions-bar">
             <div class="att-total-box">
               <span id="attTotalLbl">الإجمالي:</span>
-              <strong id="attTotalPrice">350 ج.م</strong>
+              <strong id="attTotalPrice">450 ج.م</strong>
             </div>
-            <button type="button" class="primary-cta" id="attAddToCartBtn">أضف الكارت للسلة</button>
+            <button type="button" class="primary-cta" id="attAddToCartBtn">أضف الكارت والختم للسلة</button>
             <a href="/card-designer.html" class="secondary-cta" id="attDesignerLink" target="_blank" rel="noopener">أداة تجهيز الكارت للطباعة (PDF / PNG)</a>
           </div>
         </div>

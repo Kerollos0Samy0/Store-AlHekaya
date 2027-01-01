@@ -177,6 +177,7 @@ app.post('/api/orders', async (req, res) => {
       const st = STAMP_TIERS[stampType];
       const qty = Math.max(1, Math.min(100, parseInt(it.qty, 10) || 1));
       const unitPrice = isTranslatedQuote ? 0 : st.price;
+      const stampName = String(it.stampName || '').trim().slice(0, 120);
       const churchName = String(it.churchName || church || '').trim().slice(0, 120);
       const meetingName = String(it.meetingName || '').trim().slice(0, 120);
       totalEgp += unitPrice * qty;
@@ -185,7 +186,8 @@ app.post('/api/orders', async (req, res) => {
         stampType,
         title: lang === 'ar' ? st.ar : st.en,
         size: 'STAMP',
-        variantLabel: [churchName, meetingName].filter(Boolean).join(' • ') || 'STD',
+        variantLabel: [stampName ? `الختم: ${stampName}` : '', churchName, meetingName].filter(Boolean).join(' • ') || 'STD',
+        stampName,
         churchName,
         meetingName,
         isQuote: isTranslatedQuote,

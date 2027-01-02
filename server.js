@@ -32,6 +32,16 @@ try {
 }
 
 app.use(express.json({ limit: '1mb' }));
+app.use(['/assets/thumbnails', '/assets/cards'], (req, res, next) => {
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+  next();
+});
+app.use('/data/workshops.json', (req, res, next) => {
+  res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 function loadWorkshops() {

@@ -89,6 +89,9 @@ const I18N = {
     remainingLbl: 'المتبقي عند الاستلام:',
     depositQuoteNote: 'سياسة الدفع: دفع 50% من المبلغ عند تأكيد الطلب والباقي عند الاستلام.',
     totalWord: 'الإجمالي',
+    previewBadge: 'للمعاينة فقط • محمي بعلامة مائية',
+    protectNotice: 'جميع تصميمات ورش الحكاية ومافيها محمية بعلامة مائية وحقوق نشر — للطباعة اطلب النسخة الأصلية.',
+    printProtectNotice: 'تصميمات ورش الحكاية ومافيها محمية بحقوق النشر — الطباعة المباشرة غير متاحة، يُرجى إتمام الطلب للحصول على النسخة المطبوعة أو الأصلية.',
     cats: {
       all: 'جميع الورش',
       primary_workshops: 'ورش ابتدائي',
@@ -169,6 +172,9 @@ const I18N = {
     remainingLbl: 'Remaining Balance:',
     depositQuoteNote: 'Payment policy: 50% advance deposit upon quote confirmation.',
     totalWord: 'Total',
+    previewBadge: 'Preview Only • Watermarked',
+    protectNotice: 'AlHekaya workshop designs are watermarked and copyright-protected — place an order for clean print editions.',
+    printProtectNotice: 'AlHekaya workshop designs are copyright-protected — direct printing is disabled. Please order the print edition.',
     cats: {
       all: 'All Workshops',
       primary_workshops: 'Primary Workshops',
@@ -249,6 +255,9 @@ const I18N = {
     remainingLbl: 'Saldo alla consegna:',
     depositQuoteNote: 'Modalità di pagamento: acconto del 50% alla conferma.',
     totalWord: 'Totale',
+    previewBadge: 'Solo Anteprima • Protetto',
+    protectNotice: 'I laboratori AlHekaya sono protetti da filigrana e copyright — effettua un ordine per la versione stampabile.',
+    printProtectNotice: 'I laboratori AlHekaya sono protetti da copyright — la stampa diretta è disabilitata.',
     cats: {
       all: 'Tutti',
       primary_workshops: 'Laboratori Bambini',
@@ -329,6 +338,9 @@ const I18N = {
     remainingLbl: 'Solde à la livraison :',
     depositQuoteNote: 'Modalité de paiement : acompte de 50 % à la confirmation.',
     totalWord: 'Total',
+    previewBadge: 'Aperçu uniquement • Protégé',
+    protectNotice: 'Les ateliers AlHekaya sont filigranés et protégés par le droit d’auteur — commandez l’édition imprimable.',
+    printProtectNotice: 'Les ateliers AlHekaya sont protégés par le droit d’auteur — l’impression directe est désactivée.',
     cats: {
       all: 'Tous les Ateliers',
       primary_workshops: 'Ateliers Enfants',
@@ -409,6 +421,9 @@ const I18N = {
     remainingLbl: 'Restbetrag bei Lieferung:',
     depositQuoteNote: 'Zahlungsbedingung: 50 % Anzahlung bei Bestätigung.',
     totalWord: 'Gesamt',
+    previewBadge: 'Nur Vorschau • Wasserzeichen',
+    protectNotice: 'AlHekaya-Workshops sind mit Wasserzeichen und Urheberrecht geschützt — bestellen Sie die Druckausgabe.',
+    printProtectNotice: 'AlHekaya-Workshops sind urheberrechtlich geschützt — direktes Drucken ist deaktiviert.',
     cats: {
       all: 'Alle Workshops',
       primary_workshops: 'Kinder-Workshops',
@@ -472,7 +487,6 @@ const ATT_I18N = {
     addMultiBtn: 'أضف الكارت والأختام للسلة',
     addOnlyBtn: 'أضف الكارت للسلة',
     addedBtn: '✓ تم الإضافة للسلة',
-    designerBtn: 'أداة تجهيز الكارت للطباعة (PDF / PNG)',
     circleWord: 'دوائر',
     dimsPrefix: 'المقاس الفعلي:',
     printNote: 'طباعة وش وضهر',
@@ -511,7 +525,6 @@ const ATT_I18N = {
     addMultiBtn: 'Add Card & Stamps to Cart',
     addOnlyBtn: 'Add Card to Cart',
     addedBtn: '✓ Added to Cart',
-    designerBtn: 'Open Print Customizer (PDF / PNG)',
     circleWord: 'Circles',
     dimsPrefix: 'Print Size:',
     printNote: 'Double-Sided',
@@ -550,7 +563,6 @@ const ATT_I18N = {
     addMultiBtn: 'Aggiungi Tessera e Timbri',
     addOnlyBtn: 'Aggiungi al Carrello',
     addedBtn: '✓ Aggiunto',
-    designerBtn: 'Apri Strumento Stampa (PDF / PNG)',
     circleWord: 'Cerchi',
     dimsPrefix: 'Formato:',
     printNote: 'Fronte / Retro',
@@ -589,7 +601,6 @@ const ATT_I18N = {
     addMultiBtn: 'Ajouter Carte & Tampons',
     addOnlyBtn: 'Ajouter au Panier',
     addedBtn: '✓ Ajouté',
-    designerBtn: 'Outil d’Impression (PDF / PNG)',
     circleWord: 'Cercles',
     dimsPrefix: 'Format :',
     printNote: 'Recto / Verso',
@@ -628,7 +639,6 @@ const ATT_I18N = {
     addMultiBtn: 'Karte & Stempel in den Warenkorb',
     addOnlyBtn: 'In den Warenkorb',
     addedBtn: '✓ Hinzugefügt',
-    designerBtn: 'Druck-Designer öffnen (PDF / PNG)',
     circleWord: 'Felder',
     dimsPrefix: 'Format:',
     printNote: 'Beidseitig',
@@ -853,7 +863,9 @@ function applyUiTranslations() {
   $('attOptWoodStamp').textContent = at.optWood;
   $('attOptLogoStamp').textContent = at.optLogo;
   $('attTotalLbl').textContent = at.totalLbl;
-  $('attDesignerLink').textContent = at.designerBtn;
+
+  if ($('modalPreviewPill')) $('modalPreviewPill').textContent = t.previewBadge;
+  if ($('printProtectBanner')) $('printProtectBanner').textContent = t.printProtectNotice;
 
   document.querySelectorAll('.lang-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.lang === state.lang);
@@ -993,7 +1005,7 @@ function renderAttendanceSection() {
   }
   const img = $('attCardImg');
   if (img && (ac.side === 'front' || ac.side === 'back')) {
-    img.src = `/assets/cards/card-${ac.circles}-${ac.side}.svg`;
+    img.src = `/assets/cards/card-${ac.circles}-${ac.side}.webp`;
   }
   if ($('attStampStage')) {
     $('attStampStage').hidden = ac.side !== 'stamp';
@@ -1057,14 +1069,6 @@ function renderAttendanceSection() {
     $('attAddToCartBtn').textContent = hasStamp
       ? (stampQty > 1 ? at.addMultiBtn : at.addBtn)
       : at.addOnlyBtn;
-  }
-  if ($('attDesignerLink')) {
-    const q = new URLSearchParams({
-      circles: String(ac.circles),
-      church: ac.church || '',
-      meeting: ac.meeting || '',
-    });
-    $('attDesignerLink').href = `/card-designer.html?${q.toString()}`;
   }
 }
 
@@ -1155,7 +1159,22 @@ function matchCategory(w, target) {
 window.selectVariant = function (idx, field, val) {
   const v = getVariant(idx);
   v[field] = val;
-  renderGrid();
+  if (state.sort === 'price-asc' || state.sort === 'price-desc') {
+    renderGrid();
+  } else {
+    const card = $(`workshopCard_${idx}`);
+    const w = state.workshops.find((x) => x.index === idx);
+    if (card && w) {
+      const variantsEl = card.querySelector('.card-variants');
+      if (variantsEl) variantsEl.outerHTML = buildCardVariantControls(w);
+      const priceEl = card.querySelector('.w-price');
+      if (priceEl) {
+        const pInfo = getPriceInfo(w, state.lang, v.size);
+        priceEl.className = pInfo.isQuote ? 'w-price quote-tag' : 'w-price';
+        priceEl.textContent = pInfo.display;
+      }
+    }
+  }
   if (state.activeModalId === idx) {
     renderModalVariants(idx);
   }
@@ -1195,7 +1214,7 @@ function renderGrid() {
   $('resultsCountText').textContent = `${items.length} ${t.countWord}`;
   const grid = $('workshopGrid');
 
-  grid.innerHTML = items.map((w) => {
+  grid.innerHTML = items.map((w, pos) => {
     const m = w.meta[state.lang] || w.meta.en;
     const catSlug = CAT_MAP_BY_INDEX[w.index];
     const catLabel = t.cats[catSlug] || m.category;
@@ -1203,10 +1222,13 @@ function renderGrid() {
     const v = getVariant(w.index);
     const pInfo = getPriceInfo(w, state.lang, v.size);
     const priceCls = pInfo.isQuote ? 'w-price quote-tag' : 'w-price';
+    const loadMode = pos < 8 ? 'eager' : 'lazy';
+    const prioAttr = pos < 4 ? ' fetchpriority="high"' : '';
     return `
       <article class="w-card" data-id="${w.index}" id="workshopCard_${w.index}">
-        <div class="w-thumb-box" onclick="openDetailModal(${w.index})">
-          <img src="${thumb}" alt="${escapeHtml(m.title)}" loading="lazy" />
+        <div class="w-thumb-box protected-media" onclick="openDetailModal(${w.index})">
+          <img src="${thumb}" alt="${escapeHtml(m.title)}" loading="${loadMode}" decoding="async"${prioAttr} draggable="false" />
+          <div class="img-guard" aria-hidden="true"></div>
           <span class="w-index-tag">#${String(w.index).padStart(2, '0')}</span>
         </div>
         <div class="w-body">
@@ -1228,6 +1250,16 @@ function renderGrid() {
       </article>
     `;
   }).join('');
+
+  grid.querySelectorAll('.w-thumb-box img').forEach((img) => {
+    const markLoaded = () => img.parentElement && img.parentElement.classList.add('is-loaded');
+    if (img.complete) {
+      markLoaded();
+    } else {
+      img.addEventListener('load', markLoaded, { once: true });
+      img.addEventListener('error', markLoaded, { once: true });
+    }
+  });
 }
 
 function renderModalVariants(idx) {
@@ -1339,7 +1371,7 @@ function getCartItemDisplay(ci, lang) {
       varLabel,
       unitPrice,
       isQuote,
-      thumb: `/assets/cards/card-${tier.circles}-front.svg`,
+      thumb: `/assets/cards/card-${tier.circles}-front.webp`,
     };
   }
   if (ci.kind === 'stamp') {
@@ -1353,7 +1385,7 @@ function getCartItemDisplay(ci, lang) {
       varLabel,
       unitPrice,
       isQuote,
-      thumb: `/assets/cards/stamp-wood.jpg`,
+      thumb: `/assets/cards/stamp-wood.webp`,
     };
   }
   const w = state.workshops.find((x) => x.index === ci.index);
@@ -1391,7 +1423,7 @@ function renderCart() {
       : `${info.unitPrice} ${escapeHtml(t.egp)} × ${ci.qty} = ${line} ${escapeHtml(t.egp)}`;
     return `
       <div class="cart-row">
-        <img src="${info.thumb}" alt="${escapeHtml(info.title)}" />
+        <img src="${info.thumb}" alt="${escapeHtml(info.title)}" draggable="false" />
         <div class="cart-row-info">
           <div class="cart-row-title">${escapeHtml(info.title)}</div>
           <div class="cart-row-variant">${escapeHtml(info.varLabel)}</div>
@@ -1488,17 +1520,16 @@ function createLocalFallbackOrder(payload) {
 
 async function loadCatalogData() {
   try {
-    const res = await fetch('/api/workshops');
-    if (res.ok) {
-      const data = await res.json();
+    const staticRes = await fetch('/data/workshops.json');
+    if (staticRes.ok) {
+      const data = await staticRes.json();
       if (data && Array.isArray(data.workshops)) return data;
     }
   } catch {
-    // Fall back to static JSON when running on pure CDN/static hosting
+    // Fall back to API route if static JSON fails
   }
-  state.staticFallback = true;
-  const fallbackRes = await fetch('/data/workshops.json');
-  return fallbackRes.json();
+  const res = await fetch('/api/workshops');
+  return res.json();
 }
 
 async function init() {
@@ -1788,6 +1819,50 @@ async function init() {
 
   updateCartBadge();
   applyUiTranslations();
+  installWorkshopProtection();
+}
+
+let protectToastTimer = null;
+function showProtectionToast() {
+  const toast = $('protectionToast');
+  if (!toast) return;
+  const t = I18N[state.lang] || I18N.ar;
+  toast.textContent = t.protectNotice;
+  toast.hidden = false;
+  clearTimeout(protectToastTimer);
+  protectToastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 2600);
+}
+
+function installWorkshopProtection() {
+  const isProtectedTarget = (el) => Boolean(
+    el && el.closest && el.closest('.protected-media, .w-thumb-box, #mediaStage, .showcase-stack, #attCanvasWrap, #attStampStage, #attStampMiniCard, .cart-row img')
+  );
+
+  document.addEventListener('contextmenu', (e) => {
+    if (isProtectedTarget(e.target)) {
+      e.preventDefault();
+      showProtectionToast();
+    }
+  });
+
+  document.addEventListener('dragstart', (e) => {
+    if (isProtectedTarget(e.target) || (e.target && e.target.tagName === 'IMG')) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const key = String(e.key || '').toLowerCase();
+    const isOrderReceiptVisible = $('checkoutBackdrop') && !$('checkoutBackdrop').hidden && $('orderSuccessView') && !$('orderSuccessView').hidden;
+    if (key === 's' || (key === 'p' && !isOrderReceiptVisible)) {
+      e.preventDefault();
+      showProtectionToast();
+    }
+  });
 }
 
 init();
+

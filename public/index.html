@@ -8,6 +8,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/data/workshops.json" as="fetch" crossorigin="anonymous" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -78,10 +79,11 @@
         </div>
 
         <div class="hero-showcase" aria-hidden="true">
-          <div class="showcase-stack">
-            <img src="/assets/thumbnails/w04.jpg" alt="" class="stack-card stack-back-left" loading="eager" />
-            <img src="/assets/thumbnails/w02.jpg" alt="" class="stack-card stack-back-right" loading="eager" />
-            <img src="/assets/thumbnails/w01.jpg" alt="" class="stack-card stack-front" loading="eager" />
+          <div class="showcase-stack protected-media">
+            <img src="/assets/thumbnails/w04.webp" alt="" class="stack-card stack-back-left" loading="eager" decoding="async" draggable="false" />
+            <img src="/assets/thumbnails/w02.webp" alt="" class="stack-card stack-back-right" loading="eager" decoding="async" draggable="false" />
+            <img src="/assets/thumbnails/w01.webp" alt="" class="stack-card stack-front" loading="eager" decoding="async" fetchpriority="high" draggable="false" />
+            <div class="img-guard" aria-hidden="true"></div>
           </div>
         </div>
       </div>
@@ -96,14 +98,14 @@
             <button type="button" class="att-side-btn" id="attSideBackBtn">الوجه الخلفي</button>
             <button type="button" class="att-side-btn" id="attSideStampBtn">صورة الختم</button>
           </div>
-          <div class="att-canvas-wrap" id="attCanvasWrap" data-circles="12" data-side="front">
-            <img id="attCardImg" src="/assets/cards/card-12-front.svg" alt="كارت الحضور" class="att-card-svg" />
+          <div class="att-canvas-wrap protected-media" id="attCanvasWrap" data-circles="12" data-side="front">
+            <img id="attCardImg" src="/assets/cards/card-12-front.webp" alt="كارت الحضور" class="att-card-svg" decoding="async" draggable="false" />
             <div class="att-overlay-text" id="attOverlayText">
               <div class="att-church-preview" id="attChurchPreview">كنيسة .......</div>
               <div class="att-meeting-preview" id="attMeetingPreview">اجتماع .......</div>
             </div>
-            <div class="att-stamp-stage" id="attStampStage" hidden>
-              <img src="/assets/cards/stamp-wood.jpg" alt="الختم الخشب المخصص" class="att-stamp-photo" />
+            <div class="att-stamp-stage protected-media" id="attStampStage" hidden>
+              <img src="/assets/cards/stamp-wood.webp" alt="الختم الخشب المخصص" class="att-stamp-photo" loading="lazy" decoding="async" draggable="false" />
               <div class="att-stamp-seal-badge" id="attStampSealBadge">
                 <svg viewBox="0 0 120 120" class="att-seal-ring" aria-hidden="true">
                   <circle cx="60" cy="60" r="54" fill="rgba(255,250,242,0.92)" stroke="#7a1c1c" stroke-width="3" />
@@ -112,12 +114,14 @@
                 </svg>
                 <div class="att-seal-text" id="attStampTextBig">اسم الختم .......</div>
               </div>
+              <div class="img-guard" aria-hidden="true"></div>
             </div>
+            <div class="img-guard" aria-hidden="true"></div>
           </div>
           <div class="att-dims-note" id="attDimsNote">المقاس الفعلي: 7 × 15 سم — طباعة وش وضهر</div>
 
-          <button type="button" class="att-stamp-mini-card" id="attStampMiniCard" title="اضغط لتكبير معاينة الختم">
-            <img src="/assets/cards/stamp-wood.jpg" alt="الختم" class="att-stamp-mini-img" />
+          <button type="button" class="att-stamp-mini-card protected-media" id="attStampMiniCard" title="اضغط لتكبير معاينة الختم">
+            <img src="/assets/cards/stamp-wood.webp" alt="الختم" class="att-stamp-mini-img" loading="lazy" decoding="async" draggable="false" />
             <div class="att-stamp-mini-info">
               <span class="att-stamp-mini-kicker" id="attStampMiniKicker">الختم المرفق (أساسي)</span>
               <strong class="att-stamp-mini-name" id="attStampNamePreviewMini">اسم الختم .......</strong>
@@ -198,7 +202,6 @@
               <strong id="attTotalPrice">450 ج.م</strong>
             </div>
             <button type="button" class="primary-cta" id="attAddToCartBtn">أضف الكارت والختم للسلة</button>
-            <a href="/card-designer.html" class="secondary-cta" id="attDesignerLink" target="_blank" rel="noopener">أداة تجهيز الكارت للطباعة (PDF / PNG)</a>
           </div>
         </div>
       </div>
@@ -263,8 +266,10 @@
       <button type="button" class="modal-close" id="closeDetailBtn" aria-label="Close">×</button>
       <div class="detail-layout">
         <div class="detail-media">
-          <div class="media-stage" id="mediaStage">
-            <img id="modalMainImg" src="" alt="" />
+          <div class="media-stage protected-media" id="mediaStage">
+            <img id="modalMainImg" src="" alt="" draggable="false" />
+            <div class="img-guard" aria-hidden="true"></div>
+            <span class="protected-preview-pill" id="modalPreviewPill">للمعاينة فقط • محمي بعلامة مائية</span>
           </div>
         </div>
 
@@ -373,6 +378,9 @@
       </div>
     </div>
   </div>
+
+  <div class="protection-toast" id="protectionToast" role="status" aria-live="polite" hidden></div>
+  <div class="print-protect-banner" id="printProtectBanner"></div>
 
   <script src="/app.js"></script>
 </body>

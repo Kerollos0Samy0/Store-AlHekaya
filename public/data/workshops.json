@@ -118,7 +118,7 @@
       "orders_count": 40,
       "category": "card_games",
       "age_group": "8+",
-      "thumbnail": "w01.jpg",
+      "thumbnail": "w01.webp",
       "pricing_mode": "fixed_kit",
       "size_prices": null,
       "default_size": "STD",
@@ -187,7 +187,7 @@
       "orders_count": 33,
       "category": "liturgical_seasons",
       "age_group": "youth_adults",
-      "thumbnail": "w02.jpg",
+      "thumbnail": "w02.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -260,7 +260,7 @@
       "orders_count": 29,
       "category": "liturgical_seasons",
       "age_group": "all",
-      "thumbnail": "w03.jpg",
+      "thumbnail": "w03.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -334,7 +334,7 @@
       "orders_count": 112,
       "category": "liturgical_seasons",
       "age_group": "all",
-      "thumbnail": "w04.jpg",
+      "thumbnail": "w04.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -408,7 +408,7 @@
       "orders_count": 15,
       "category": "wood_laser_kits",
       "age_group": "all",
-      "thumbnail": "w05.jpg",
+      "thumbnail": "w05.webp",
       "pricing_mode": "fixed_kit",
       "size_prices": null,
       "default_size": "STD",
@@ -478,7 +478,7 @@
       "orders_count": 41,
       "category": "new_testament",
       "age_group": "youth_adults",
-      "thumbnail": "w06.jpg",
+      "thumbnail": "w06.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -551,7 +551,7 @@
       "orders_count": 1,
       "category": "old_testament",
       "age_group": "youth_adults",
-      "thumbnail": "w07.jpg",
+      "thumbnail": "w07.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -624,7 +624,7 @@
       "orders_count": 1,
       "category": "old_testament",
       "age_group": "youth_adults",
-      "thumbnail": "w08.jpg",
+      "thumbnail": "w08.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -697,7 +697,7 @@
       "orders_count": 20,
       "category": "new_testament",
       "age_group": "youth_adults",
-      "thumbnail": "w09.jpg",
+      "thumbnail": "w09.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -770,7 +770,7 @@
       "orders_count": 8,
       "category": "new_testament",
       "age_group": "youth_adults",
-      "thumbnail": "w10.jpg",
+      "thumbnail": "w10.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -843,7 +843,7 @@
       "orders_count": 39,
       "category": "old_testament",
       "age_group": "all",
-      "thumbnail": "w11.jpg",
+      "thumbnail": "w11.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -917,7 +917,7 @@
       "orders_count": 37,
       "category": "theology_church",
       "age_group": "youth_adults",
-      "thumbnail": "w12.jpg",
+      "thumbnail": "w12.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -990,7 +990,7 @@
       "orders_count": 24,
       "category": "liturgical_seasons",
       "age_group": "primary",
-      "thumbnail": "w13.jpg",
+      "thumbnail": "w13.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -1063,7 +1063,7 @@
       "orders_count": 111,
       "category": "liturgical_seasons",
       "age_group": "youth_adults",
-      "thumbnail": "w14.jpg",
+      "thumbnail": "w14.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -1136,7 +1136,7 @@
       "orders_count": 14,
       "category": "theology_church",
       "age_group": "youth_adults",
-      "thumbnail": "w15.jpg",
+      "thumbnail": "w15.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -1209,7 +1209,7 @@
       "orders_count": 15,
       "category": "old_testament",
       "age_group": "primary",
-      "thumbnail": "w16.jpg",
+      "thumbnail": "w16.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -1282,7 +1282,7 @@
       "orders_count": 0,
       "category": "christmas_saints",
       "age_group": "primary",
-      "thumbnail": "w17.jpg",
+      "thumbnail": "w17.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -1355,7 +1355,7 @@
       "orders_count": 0,
       "category": "christmas_saints",
       "age_group": "youth_adults",
-      "thumbnail": "w18.jpg",
+      "thumbnail": "w18.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -1428,7 +1428,7 @@
       "orders_count": 28,
       "category": "new_testament",
       "age_group": "youth_adults",
-      "thumbnail": "w19.jpg",
+      "thumbnail": "w19.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -1501,7 +1501,7 @@
       "orders_count": 0,
       "category": "old_testament",
       "age_group": "primary",
-      "thumbnail": "w20.jpg",
+      "thumbnail": "w20.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -1574,7 +1574,7 @@
       "orders_count": 7,
       "category": "theology_church",
       "age_group": "primary",
-      "thumbnail": "w21.jpg",
+      "thumbnail": "w21.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -1647,7 +1647,7 @@
       "orders_count": 1,
       "category": "story_coloring_books",
       "age_group": "primary",
-      "thumbnail": "w22.jpg",
+      "thumbnail": "w22.webp",
       "pricing_mode": "fixed_kit",
       "size_prices": null,
       "default_size": "STD",
@@ -1716,7 +1716,7 @@
       "orders_count": 18,
       "category": "new_testament",
       "age_group": "all",
-      "thumbnail": "w23.jpg",
+      "thumbnail": "w23.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -1790,7 +1790,7 @@
       "orders_count": 80,
       "category": "old_testament",
       "age_group": "all",
-      "thumbnail": "w24.jpg",
+      "thumbnail": "w24.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -1864,7 +1864,7 @@
       "orders_count": 0,
       "category": "theology_church",
       "age_group": "all",
-      "thumbnail": "w25.jpg",
+      "thumbnail": "w25.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -1938,7 +1938,7 @@
       "orders_count": 0,
       "category": "new_testament",
       "age_group": "youth_adults",
-      "thumbnail": "w26.jpg",
+      "thumbnail": "w26.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -2011,7 +2011,7 @@
       "orders_count": 80,
       "category": "wood_laser_kits",
       "age_group": "youth_adults",
-      "thumbnail": "w27.jpg",
+      "thumbnail": "w27.webp",
       "pricing_mode": "fixed_kit",
       "size_prices": null,
       "default_size": "STD",
@@ -2080,7 +2080,7 @@
       "orders_count": 43,
       "category": "new_testament",
       "age_group": "youth_adults",
-      "thumbnail": "w28.jpg",
+      "thumbnail": "w28.webp",
       "pricing_mode": "fixed_kit",
       "size_prices": null,
       "default_size": "STD",
@@ -2149,7 +2149,7 @@
       "orders_count": 7,
       "category": "old_testament",
       "age_group": "primary",
-      "thumbnail": "w29.jpg",
+      "thumbnail": "w29.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -2222,7 +2222,7 @@
       "orders_count": 0,
       "category": "christmas_saints",
       "age_group": "primary",
-      "thumbnail": "w30.jpg",
+      "thumbnail": "w30.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -2295,7 +2295,7 @@
       "orders_count": 0,
       "category": "christmas_saints",
       "age_group": "youth_adults",
-      "thumbnail": "w31.jpg",
+      "thumbnail": "w31.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -2368,7 +2368,7 @@
       "orders_count": 0,
       "category": "christmas_saints",
       "age_group": "primary",
-      "thumbnail": "w32.jpg",
+      "thumbnail": "w32.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -2441,7 +2441,7 @@
       "orders_count": 0,
       "category": "christmas_saints",
       "age_group": "youth_adults",
-      "thumbnail": "w33.jpg",
+      "thumbnail": "w33.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -2514,7 +2514,7 @@
       "orders_count": 1,
       "category": "story_coloring_books",
       "age_group": "primary",
-      "thumbnail": "w34.jpg",
+      "thumbnail": "w34.webp",
       "pricing_mode": "fixed_kit",
       "size_prices": null,
       "default_size": "STD",
@@ -2583,7 +2583,7 @@
       "orders_count": 33,
       "category": "old_testament",
       "age_group": "primary",
-      "thumbnail": "w35.jpg",
+      "thumbnail": "w35.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -2656,7 +2656,7 @@
       "orders_count": 0,
       "category": "new_testament",
       "age_group": "youth_adults",
-      "thumbnail": "w36.jpg",
+      "thumbnail": "w36.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -2729,7 +2729,7 @@
       "orders_count": 0,
       "category": "new_testament",
       "age_group": "youth_adults",
-      "thumbnail": "w37.jpg",
+      "thumbnail": "w37.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -2802,7 +2802,7 @@
       "orders_count": 0,
       "category": "christmas_saints",
       "age_group": "primary",
-      "thumbnail": "w38.jpg",
+      "thumbnail": "w38.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -2875,7 +2875,7 @@
       "orders_count": 0,
       "category": "christmas_saints",
       "age_group": "youth_adults",
-      "thumbnail": "w39.jpg",
+      "thumbnail": "w39.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -2948,7 +2948,7 @@
       "orders_count": 22,
       "category": "old_testament",
       "age_group": "youth_adults",
-      "thumbnail": "w40.jpg",
+      "thumbnail": "w40.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -3021,7 +3021,7 @@
       "orders_count": 27,
       "category": "christmas_saints",
       "age_group": "youth_adults",
-      "thumbnail": "w41.jpg",
+      "thumbnail": "w41.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
@@ -3094,7 +3094,7 @@
       "orders_count": 0,
       "category": "old_testament",
       "age_group": "all",
-      "thumbnail": "w42.jpg",
+      "thumbnail": "w42.webp",
       "pricing_mode": "paper_tiers",
       "size_prices": {
         "A3": 90,
